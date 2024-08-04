@@ -39,3 +39,6 @@ Anschließend können die benötigten Dateien wie Swagger definitionen oder Mapp
 ```bash
 go generate
 ```
+
+## Datenbank
+...weiter wenn DB steht
