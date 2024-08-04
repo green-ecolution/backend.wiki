@@ -17,6 +17,7 @@ Es werden folgende Dependencies benötigt, um das Backend zu starten:
 - [Golang](https://go.dev/) als Programmiersprache
 - [Mockery](https://github.com/vektra/mockery) um Test Mocks zu generieren
 - [swaggo/swag](https://github.com/swaggo/swag) um API Docs zu generieren
+- [Air](https://github.com/air-verse/air) für hot reload (optional)
 
 Die Installation ist vom verwendetet Betriebsystem abhängig und wird hier nicht weiter beschriebe (siehe Golang Doku). Die Tools können wie folgt installiert werden
 
@@ -39,6 +40,8 @@ Anschließend können die benötigten Dateien wie Swagger definitionen oder Mapp
 ```bash
 go generate
 ```
+
+Nun kann die Anwendung gestartet werden, wenn alle Konfigurationen wie Datenbank und Zugangsdaten eingerichtet sind. Gestartet wird die Go Anwendung mittels `go run main.go` oder mittels `air`. `air` bietet eine Hot Reload variante für Golang Anwendungen.
 
 ## Datenbank
 ...weiter wenn DB steht
