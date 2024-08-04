@@ -47,5 +47,8 @@ Nun kann die Anwendung gestartet werden, wenn alle Konfigurationen wie Datenbank
 go run main.go # oder air für hot reload
 ```
 
+## Konfiguration
+Wurde das Repository frisch geclonet, müssen eventuell einige Umgebungsvariablen gesetzt werden. Kopiere die `.env.example` zu `.env` und fülle die benötigten Felder aus. 
+
 ## Datenbank
 ...weiter wenn DB steht
