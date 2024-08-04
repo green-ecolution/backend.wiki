@@ -43,5 +43,9 @@ go generate
 
 Nun kann die Anwendung gestartet werden, wenn alle Konfigurationen wie Datenbank und Zugangsdaten eingerichtet sind. Gestartet wird die Go Anwendung mittels `go run main.go` oder mittels `air`. `air` bietet eine Hot Reload variante für Golang Anwendungen.
 
+```bash
+go run main.go # oder air für hot reload
+```
+
 ## Datenbank
 ...weiter wenn DB steht
