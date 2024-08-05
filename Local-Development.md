@@ -4,6 +4,8 @@ Stelle sicher das die Datenbank gestartet und eingerichtet ist.
 ```bash
 go install github.com/vektra/mockery/v2@v2.43.2
 go install github.com/swaggo/swag/cmd/swag@latest
+go install github.com/pressly/goose/v3/cmd/goose@latest
+go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
 
 go mod download
 go generate
@@ -24,6 +26,9 @@ Die Installation ist vom verwendetet Betriebsystem abhängig und wird hier nicht
 ```bash
 go install github.com/vektra/mockery/v2@v2.43.2
 go install github.com/swaggo/swag/cmd/swag@latest
+
+go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
+go install github.com/pressly/goose/v3/cmd/goose@latest
 ```
 
 > [!NOTE]
