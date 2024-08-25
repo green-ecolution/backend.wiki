@@ -7,6 +7,9 @@ Das Backend-System unseres Projekts verwendet Clean Architecture, um Software in
 - **Service Layer:** Das Herzstück der Anwendung, implementiert die Geschäftslogik unabhängig von Datenpersistenz oder Kommunikationsdetails.
 - **Storage Layer:** Verantwortlich für den Zugriff auf Datenquellen und Datenpersistenz, verbirgt Details der Datenspeicherung hinter einer abstrakten Schnittstelle.
 
+![image](https://github.com/user-attachments/assets/5cfb0323-35a1-4a68-af07-1fe9f6250482)
+
+
 ## Server Layer
 Der Server Layer agiert als Kommunikationsebene zwischen der Anwendung und der Außenwelt. Er ist zuständig für das Handling sämtlicher externer Kommunikationsprotokolle, wie zum Beispiel HTTP für Webanfragen oder MQTT für Messaging-Funktionalitäten. Die strikte Trennung der Server (z.B. `http` und `mqtt`) gewährleistet, dass diese unabhängig voneinander arbeiten und keine direkten Abhängigkeiten untereinander haben. Somit ist sichergestellt, dass Änderungen oder Erweiterungen in einem Bereich keine unbeabsichtigten Effekte in anderen Bereichen nach sich ziehen.
 
