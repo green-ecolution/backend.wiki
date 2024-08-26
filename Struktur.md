@@ -26,4 +26,4 @@ Dieser Layer verwendet die Entitäten der Domain, wobei diese von den technische
 Der Storage Layer ist für den Zugriff auf Datenquellen und die Persistenz der Daten verantwortlich. Je nach Anforderung kann diese Schicht die Kommunikation mit Datenbanken, Dateisystemen oder anderen Formen der Datenspeicherung übernehmen. Der Zweck ist es, eine abstrakte Schnittstelle für den Zugriff auf die Daten zu bieten, welche von den oberen Schichten genutzt wird, und somit die Details der Datenpersistierung zu verbergen.
 
 ### Entitäten
-Die Entitäten in dieser Schicht werden mit dem Präfix `...Entity` versehen. Dies unterstreicht ihre Rolle als Repräsentation der datenpersistierten Objekte, welche in der Datenbank oder einer anderen Form des Speichers abgelegt sind.
+Die Entitäten in dieser Schicht werden von `sqlc` definiert.
