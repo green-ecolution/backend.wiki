@@ -28,3 +28,17 @@ Folgende schritte müssen beachtet werden:
 
 ### Update
 1. 
+
+## Sensor
+
+### Get
+Objekt kann über die ID erreicht werden.
+
+### Create
+Sensor kann erstellt werden
+
+### Update
+Sensor kann angepasst werden
+
+### Delete
+1. Sensor Daten löschen
