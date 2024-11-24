@@ -16,6 +16,7 @@ make run/docker ENV=[dev,stage,prod] # execute over docker (default dev)
 Es werden folgende Dependencies benötigt, um das Backend zu starten:
 
 - [Golang](https://go.dev/) als Programmiersprache
+- [Make](https://www.gnu.org/software/make/) als Build Helper
 - [Docker](https://www.docker.com/) nicht zwingend benötigt aber stark empfohlen
 
 Die Installation ist vom verwendetet Betriebssystem abhängig und wird hier nicht weiter beschriebe [(siehe Golang Doku)](https://go.dev/). Die Tools können über `make` wie folgt installiert werden. 
