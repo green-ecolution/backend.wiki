@@ -7,8 +7,9 @@ make setup
 # Führe Migrationen aus
 make migrate/reset && make migrate/up && make seed/up 
 
-make run      # execute binary
-make run/live # execute air for hot reload
+make run        # execute binary
+make run/live   # execute air for hot reload
+make run/docker ENV=[dev,stage,prod] # execute over docker (default dev)
 ```
 
 ## Vorbereitung
