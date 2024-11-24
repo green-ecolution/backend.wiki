@@ -27,7 +27,7 @@ make setup/macos # unter macOS
 make setup/ci    # setup für ci pipeline (enthält keine developer tools)
 ```
 
-`make setup` installiert alle benötigten Tools. 
+`make setup` installiert alle benötigten Tools. Weiter benötigten Abhängigkeiten, welche abhängig vom System sind, werden im nachfolgenden Kapitel beschrieben.
 
 ### Linux Setup
 Unter Linux müssen noch zusätzlich weitere Dependencies installiert werden
