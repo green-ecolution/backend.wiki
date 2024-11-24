@@ -77,6 +77,20 @@ apk add proj-dev
 ```
 </details>
 
+<details>
+  <summary><code><b>sops/age</b></code></summary>
+
+#### Arch Linux
+```
+sudo pacman -S sops age
+```
+
+#### Ubuntu
+```
+sudo apt install sops age
+```
+</details>
+
 ### macOS Setup
 `make setup/macos` installiert mittels `brew` alle weiten benötigten Abhängigkeiten. Stelle sicher, das `brew` aktiv ist. https://brew.sh/
 
