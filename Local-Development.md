@@ -15,6 +15,7 @@ make run/live # execute air for hot reload
 Es werden folgende Dependencies benötigt, um das Backend zu starten:
 
 - [Golang](https://go.dev/) als Programmiersprache
+- [Docker](https://www.docker.com/) nicht zwingend benötigt aber stark empfohlen
 
 Die Installation ist vom verwendetet Betriebssystem abhängig und wird hier nicht weiter beschriebe [(siehe Golang Doku)](https://go.dev/). Die Tools können über `make` wie folgt installiert werden. 
 
@@ -75,6 +76,12 @@ sudo apt install libproj-dev
 apk add proj-dev
 ```
 </details>
+
+### macOS Setup
+`make setup/macos` installiert mittels `brew` alle weiten benötigten Abhängigkeiten. Stelle sicher, das `brew` aktiv ist. https://brew.sh/
+
+### Windows Setup
+...
 
 ## Konfiguration
 TODO: `config.yaml` mit sops...
