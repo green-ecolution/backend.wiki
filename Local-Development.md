@@ -167,7 +167,7 @@ Die Anwendung kann auch über Docker gestartet werden. Dazu wird das Docker Imag
 
 ### Vorbereitung
 
-Um die Anwendung über Docker starten zu können, wird neben [Docker](https://www.docker.com/] noch die Konfigurationsdateien an der korrekten stelle liegen. Dazu wird `sops/age` benötigt im Zusammenhang mit den Private Key der Organisation, um die verschlüsselten Konfigurationsdateien aus dem Repo zu entschlüsseln, damit Docker damit arbeiten kann.
+Um die Anwendung über Docker starten zu können, wird neben [Docker](https://www.docker.com/) noch die Konfigurationsdateien an der korrekten stelle liegen. Dazu wird `sops/age` benötigt im Zusammenhang mit den Private Key der Organisation, um die verschlüsselten Konfigurationsdateien aus dem Repo zu entschlüsseln, damit Docker damit arbeiten kann.
 
 Die Anwendung kann auch über Docker gestartet werden. Dazu wird das Docker Image gebaut und gestartet. Dies hat den Vorteil, dass die Anwendung in einer isolierten Umgebung läuft und keine Abhängigkeiten auf dem Hostsystem installiert werden müssen. Somit müssen keine Systemabhängigkeiten wie `proj` oder `geos` installiert werden.
 
