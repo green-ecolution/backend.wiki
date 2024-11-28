@@ -165,6 +165,16 @@ Die Datenbank kann über `pgadmin` verwaltet werden. `pgadmin` ist ein Webinterf
 
 Die Anwendung kann auch über Docker gestartet werden. Dazu wird das Docker Image gebaut und gestartet. Dies hat den Vorteil, dass die Anwendung in einer isolierten Umgebung läuft und keine Abhängigkeiten auf dem Hostsystem installiert werden müssen. Somit müssen keine Systemabhängigkeiten wie `proj` oder `geos` installiert werden.
 
+### Vorbereitung
+
+Um die Anwendung über Docker starten zu können, wird neben [Docker](https://www.docker.com/] noch die Konfigurationsdateien an der korrekten stelle liegen. Dazu wird `sops/age` benötigt im Zusammenhang mit den Private Key der Organisation, um die verschlüsselten Konfigurationsdateien aus dem Repo zu entschlüsseln, damit Docker damit arbeiten kann.
+
+Die Anwendung kann auch über Docker gestartet werden. Dazu wird das Docker Image gebaut und gestartet. Dies hat den Vorteil, dass die Anwendung in einer isolierten Umgebung läuft und keine Abhängigkeiten auf dem Hostsystem installiert werden müssen. Somit müssen keine Systemabhängigkeiten wie `proj` oder `geos` installiert werden.
+
+### Ausführung
+
+Nachdem die Konfigurationsdatei vorhanden ist, kann der Prozess mit folgenden Befehl starten:
+
 ```bash
 make run/docker ENV=[dev,stage,prod] # default dev
 ```
