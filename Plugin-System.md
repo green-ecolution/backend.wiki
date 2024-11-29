@@ -48,12 +48,21 @@ https://csv.example.com
 ## Plugin erstellen
 
 ### Server
-Green Ecolution stellt ein Go Package bereit, womit die Standardfunktionen wie das registrieren und kontunuirlichen senden vom heart beat bereits implementiert ist. Das Package kann sich wie folgt installiert werden:
+
+#### Go package
+Green Ecolution stellt ein Go-Package bereit, das die wichtigsten Standardfunktionen für die Plugin-Integration implementiert. Dazu gehören unter anderem:
+
+- **Registrierung:** Automatische Anmeldung des Plugins am Backend.
+- **Heartbeat-Mechanismus:** Regelmäßiges Senden von Heartbeats, um die Aktivität des Plugins sicherzustellen.
+
+Das Package kann einfach in ein Go-Projekt integriert werden. Installation:
 
 ```bash
 go get github.com/green-ecolution/green-ecolution-backend/pkg/plugin
 ```
 
 > [!NOTE]  
-> Das Go package wurde noch nicht final released. Somit muss das package wie folgt importiert werden <br/>
+> Das Go-Package ist aktuell noch nicht final veröffentlicht. Während der Entwicklungsphase muss es wie folgt importiert werden, um direkt auf die entsprechende Feature-Branch-Version zuzugreifen: <br/>
 > `GOPROXY=direct go get github.com/green-ecolution/green-ecolution-backend/pkg/plugin@feature/plugin-libary`
+
+Eine vollständige Dokumentation des Packages, inklusive Code-Beispielen und API-Beschreibungen, finden Sie unter folgendem Link: [GoDoc: Green Ecolution Plugin Package](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend)
