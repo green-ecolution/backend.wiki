@@ -46,3 +46,14 @@ https://csv.example.com
 ```
 
 ## Plugin erstellen
+
+### Server
+Green Ecolution stellt ein Go Package bereit, womit die Standardfunktionen wie das registrieren und kontunuirlichen senden vom heart beat bereits implementiert ist. Das Package kann sich wie folgt installiert werden:
+
+```bash
+go get github.com/green-ecolution/green-ecolution-backend/pkg/plugin
+```
+
+> [!NOTE]  
+> Das Go package wurde noch nicht final released. Somit muss das package wie folgt importiert werden <br/>
+> `GOPROXY=direct go get github.com/green-ecolution/green-ecolution-backend/pkg/plugin@feature/plugin-libary`
