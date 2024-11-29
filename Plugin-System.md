@@ -33,7 +33,7 @@ Der Prozess funktioniert wie folgt:
 
 
 **Beispiel**
-Ein Plugin mit dem Slug `csv_import` hostet seine Funktionalität unter https://csv.example.com. Wenn ein Nutzer eine Anfrage an folgende URL stellt:
+Ein Plugin mit dem Slug `csv_import` hostet seine Funktionalität unter `https://csv.example.com`. Wenn ein Nutzer eine Anfrage an folgende URL stellt:
 
 ```
 https://app.green-ecolution.de/api/v1/plugin/csv_import
