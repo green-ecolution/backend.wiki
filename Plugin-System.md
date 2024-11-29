@@ -1,7 +1,48 @@
+![image](https://github.com/user-attachments/assets/95f8cd16-e2c9-4873-8fce-e82c4c3d4f6a)
+
 
 ## Architektur
+Das Backend bietet einen Endpunkt, über den sich Plugins registrieren können. Damit ein Plugin erfolgreich registriert werden kann, muss es sich zunächst mit einer Client ID und einem Client Secret am System authentifizieren. Nach erfolgreicher Registrierung erhält das Plugin folgende Authentifizierungs-Token:
 
-![image](https://github.com/user-attachments/assets/1a4fe1e3-52c1-4ab7-aca4-d0182eca2e02)
+- **Access Token**: Wird für den Zugriff auf geschützte Ressourcen verwendet und hat eine begrenzte Lebensdauer.
+- **Refresh Token**: Ermöglicht die Erneuerung eines abgelaufenen Access Tokens, ohne dass eine erneute Authentifizierung notwendig ist.
 
+### Laufzeitregistrierung und Heartbeat-Mechanismus
+Plugins können sich zur Laufzeit dynamisch am System registrieren. Um sicherzustellen, dass ein Plugin weiterhin aktiv ist, wird ein Heartbeat-Mechanismus verwendet.
+
+- **Heartbeat-Funktionalität**: Ein registriertes Plugin sendet in regelmäßigen Abständen (z. B. jede Minute) ein Heartbeat-Signal an das Backend.
+- **Deregistrierung**: Bleibt der Heartbeat eines Plugins aus (z. B. über ein definiertes Intervall hinaus), wird das Plugin als inaktiv markiert, automatisch deregistriert und aus der Plugin-Liste entfernt.
+
+### Plugin Parameter
+
+| Parameter | Beschreibung |
+| --------- | ------------ |
+|Slug	    | Der Teil der URL, unter dem das Plugin erreichbar ist (z. B. `/api/v1/plugin/[slug]`).
+|Name	    | Der Name des Plugins, der zur Identifikation dient.
+|Version    | Die Version des Plugins, um Kompatibilität sicherzustellen.
+|Description	| Eine kurze Beschreibung des Plugins und seiner Funktionalität.
+|PluginHostPath	| Die Host-Adresse des Plugins, z. B. `https://plugin.xyz.com`.
+
+### Reverse-Proxy-Integration
+Das Backend nutzt einen internen Reverse Proxy, um Anfragen, die an Plugins gerichtet sind, transparent weiterzuleiten.
+Der Prozess funktioniert wie folgt:
+
+1. Ein Plugin hostet seine Funktionalität beispielsweise unter `https://plugin.xyz.com`.
+2. Das Backend ist erreichbar unter `https://app.green-ecolution.de`.
+3. Kommt eine Anfrage an die URL `https://app.green-ecolution.de/api/v1/plugin/[slug]` (wobei `[slug]` der spezifische Slug des Plugins ist), wird diese Anfrage automatisch über den Reverse Proxy an die Adresse des Plugins (z. B. `https://plugin.xyz.com`) weitergeleitet.
+
+
+**Beispiel**
+Ein Plugin mit dem Slug `csv_import` hostet seine Funktionalität unter https://csv.example.com. Wenn ein Nutzer eine Anfrage an folgende URL stellt:
+
+```
+https://app.green-ecolution.de/api/v1/plugin/csv_import
+```
+
+... leitet das Backend die Anfrage intern an:
+
+```
+https://csv.example.com
+```
 
 ## Plugin erstellen
