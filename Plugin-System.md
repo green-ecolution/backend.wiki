@@ -62,7 +62,7 @@ go get github.com/green-ecolution/green-ecolution-backend/pkg/plugin
 ```
 
 > [!NOTE]  
-> Das Go-Package ist aktuell noch nicht final veröffentlicht. Während der Entwicklungsphase muss es wie folgt importiert werden, um direkt auf die entsprechende Feature-Branch-Version zuzugreifen: <br/>
-> `GOPROXY=direct go get github.com/green-ecolution/green-ecolution-backend/pkg/plugin@feature/plugin-libary`
+> Das Go-Package ist aktuell noch nicht final veröffentlicht. Während der Entwicklungsphase muss es wie folgt importiert werden, um direkt auf die entsprechende Develop-Branch-Version zuzugreifen: <br/>
+> `GOPROXY=direct go get github.com/green-ecolution/green-ecolution-backend/pkg/plugin@develop`
 
 Eine vollständige Dokumentation des Packages, inklusive Code-Beispielen und API-Beschreibungen, finden Sie unter folgendem Link: [GoDoc: Green Ecolution Plugin Package](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend)
