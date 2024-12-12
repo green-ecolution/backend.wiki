@@ -66,3 +66,35 @@ go get github.com/green-ecolution/green-ecolution-backend/pkg/plugin
 > `GOPROXY=direct go get github.com/green-ecolution/green-ecolution-backend/pkg/plugin@develop`
 
 Eine vollständige Dokumentation des Packages, inklusive Code-Beispielen und API-Beschreibungen, finden Sie unter folgendem Link: [GoDoc: Green Ecolution Plugin Package](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend)
+
+
+
+## Frontend Plugin (react)
+
+- `"@green-ecolution/plugin-interface": "^0.0.2"` -> dependecies
+- `"@module-federation/vite": "^1.1.9",` -> devDependencies
+
+
+
+
+```js
+// https://vitejs.dev/config/
+export default defineConfig({
+  plugins: [
+    react(),
+    federation({
+      name: "csv-import",          // hier slug als name verwenden
+      filename: "plugin.js",       // hier immer plugin.js
+      exposes: {
+        "./app": "./src/App.tsx",  // hier ./app
+      },
+      shared: ["react", "react-dom", "@green-ecolution/plugin-interface"],
+    }),
+  ],
+  base: "",
+  build: {
+    target: "esnext",
+  },
+});
+
+```
