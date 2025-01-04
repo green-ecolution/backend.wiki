@@ -43,6 +43,9 @@ wget https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -O 
   chmod +x /usr/bin/yq
 ```
 
+> [!NOTE]  
+> Es existieren verschiedene Versionen von `yq`. Es wird diese Version benötigt: https://github.com/mikefarah/yq
+
 </details>
 
 <details>
