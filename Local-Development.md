@@ -119,15 +119,15 @@ chmod +x /usr/local/bin/sops
 
 </details>
 
+#### NixOS
+nix shell ist verfügbar (`nix develop`) :nerd_face: 
+
 ### macOS Setup
 
 `make setup/macos` installiert mittels `brew` alle weiten benötigten Abhängigkeiten. Stelle sicher, das `brew` aktiv ist. https://brew.sh/
 
 ### Windows Setup
 ... (use WSL)
-
-## NixOS
-nix shell ist verfügbar (`nix develop`) :nerd_face: 
 
 ## Konfiguration
 
