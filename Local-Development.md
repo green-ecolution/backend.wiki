@@ -119,7 +119,7 @@ chmod +x /usr/local/bin/sops
 
 </details>
 
-#### NixOS
+#### Nix
 nix shell ist verfügbar (`nix develop`) :nerd_face: 
 
 ### macOS Setup
