@@ -104,9 +104,17 @@ sudo pacman -S sops age
 ```
 
 #### Ubuntu
+Unter https://github.com/getsops/sops/releases sind die Releases von `sops` zu finden. Die in diesem Moment letzte Version ist `v3.9.3` und kann mit folgenden Befehlen geladen werden
 
 ```
-sudo apt install sops age
+# Download the binary
+curl -LO https://github.com/getsops/sops/releases/download/v3.9.3/sops-v3.9.3.linux.amd64
+
+# Move the binary in to your PATH
+mv sops-v3.9.3.linux.amd64 /usr/local/bin/sops
+
+# Make the binary executable
+chmod +x /usr/local/bin/sops
 ```
 
 </details>
@@ -116,8 +124,10 @@ sudo apt install sops age
 `make setup/macos` installiert mittels `brew` alle weiten benötigten Abhängigkeiten. Stelle sicher, das `brew` aktiv ist. https://brew.sh/
 
 ### Windows Setup
+... (use WSL)
 
-...
+## NixOS
+nix shell ist verfügbar (`nix develop`) :nerd_face: 
 
 ## Konfiguration
 
