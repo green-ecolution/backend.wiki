@@ -24,8 +24,6 @@ Effective logging is a key part of any software application, providing insight i
 
 5. **Consistency**: Follow a consistent log message format throughout the application. Include important information such as the action performed, the outcome, and any relevant identifiers.
 
----
-
 ### Error Logging in Layers
 
 #### Storage Layer
@@ -101,8 +99,6 @@ func MapError(ctx context.Context, err error, errorMask ErrorLogMask) error {
   - **Error Context**: Always log errors with enough context to aid debugging. Use structured logging to provide key details.
   - **Error Transformation**: Ensure the mapped error aligns with the application's error model. For example, map validation errors to `BadRequest` and database not-found errors to `NotFound`.
   - **Don't call it twice**: Ensure that `MapError` is not called multiple times for the same error. This can lead to redundant error transformations and duplicate logs, making debugging more difficult. Instead, centralize error mapping logic in one place.
-
----
 
 ## Dos and Don’ts
 
