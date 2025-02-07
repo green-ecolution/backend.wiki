@@ -71,7 +71,7 @@ Eine vollständige Dokumentation des Packages, inklusive Code-Beispielen und API
 
 ## Frontend Plugin (react)
 
-- `"@green-ecolution/plugin-interface": "^0.0.2"` -> dependecies
+- `"@green-ecolution/plugin-interface": "^0.0.1"` -> dependecies
 - `"@module-federation/vite": "^1.1.9",` -> devDependencies
 
 
