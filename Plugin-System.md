@@ -73,9 +73,7 @@ Eine vollständige Dokumentation des Packages, inklusive Code-Beispielen und API
 
 - `"@green-ecolution/plugin-interface": "^0.0.1"` -> dependecies
 - `"@module-federation/vite": "^1.1.9",` -> devDependencies
-
-
-
+- react version muss mit frontend identisch sein (aktuell `"react": "^18.3.1"` und `"react-dom": "^18.3.1"`)
 
 ```js
 import { defineConfig } from 'vite'
