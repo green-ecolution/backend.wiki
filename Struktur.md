@@ -25,5 +25,14 @@ Dieser Layer verwendet die Entitäten der Domain, wobei diese von den technische
 ## Storage Layer
 Der Storage Layer ist für den Zugriff auf Datenquellen und die Persistenz der Daten verantwortlich. Je nach Anforderung kann diese Schicht die Kommunikation mit Datenbanken, Dateisystemen oder anderen Formen der Datenspeicherung übernehmen. Der Zweck ist es, eine abstrakte Schnittstelle für den Zugriff auf die Daten zu bieten, welche von den oberen Schichten genutzt wird, und somit die Details der Datenpersistierung zu verbergen.
 
+- Datenbank => Postgres
+- Speicher => S3
+- Routing => (ORS, Valhalla) Vroom als Optimierung
+
 ### Entitäten
 Die Entitäten in dieser Schicht werden von `sqlc` definiert.
+
+
+## Weiteres
+
+- Event Management https://github.com/green-ecolution/green-ecolution-backend/blob/fd71aeecbf1d055875f24a8152bf48631dd28679/internal/entities/events.go#L9
