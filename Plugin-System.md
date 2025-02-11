@@ -7,6 +7,10 @@ Das Backend bietet einen Endpunkt, über den sich Plugins registrieren können. 
 - **Access Token**: Wird für den Zugriff auf geschützte Ressourcen verwendet und hat eine begrenzte Lebensdauer.
 ~~- **Refresh Token**: Ermöglicht die Erneuerung eines abgelaufenen Access Tokens, ohne dass eine erneute Authentifizierung notwendig ist.~~
 
+Provider und Additional Information erläutern...
+Provider => eindeutiger Key zum Plugin (z.B. slug)
+Additional Info => beliebige json informationen können hier gespeichert werden
+
 ### Laufzeitregistrierung und Heartbeat-Mechanismus
 Plugins können sich zur Laufzeit dynamisch am System registrieren. Um sicherzustellen, dass ein Plugin weiterhin aktiv ist, wird ein Heartbeat-Mechanismus verwendet.
 
