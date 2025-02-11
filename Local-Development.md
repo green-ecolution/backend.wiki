@@ -5,6 +5,9 @@ Stelle sicher das die Datenbank gestartet und die Migrationen durchgeführt wurd
 ```bash
 make setup
 
+# start infra components in docker image
+make infra/up  
+
 # Führe Migrationen aus
 make migrate/reset && make migrate/up && make seed/up
 
