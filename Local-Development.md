@@ -162,6 +162,9 @@ Die Infrastruktur besteht aus folgenden Komponenten:
 
 - `postgres` als Datenbank
 - `pgadmin` als Datenbankverwaltung
+- `valhalla`
+- `ors`
+- `vroom`
 
 ### Datenbank
 
@@ -173,7 +176,7 @@ make migrate/reset && make migrate/up && make seed/up
 
 #### pgAdmin
 
-Die Datenbank kann über `pgadmin` verwaltet werden. `pgadmin` ist ein Webinterface für die Verwaltung von Postgres Datenbanken. Das Webinterface ist unter `http://localhost:5050` erreichbar. Die Zugangsdaten sind in der Konfiguration hinterlegt.
+Die Datenbank kann über `pgadmin` verwaltet werden. `pgadmin` ist ein Webinterface für die Verwaltung von Postgres Datenbanken. Das Webinterface ist unter `http://localhost:5050` erreichbar. ~~Die Zugangsdaten sind in der Konfiguration hinterlegt.~~
 
 ## Starten
 
