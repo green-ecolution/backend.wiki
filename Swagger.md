@@ -5,6 +5,10 @@ Die Swagger UI ist verfügbar unter `https://<url>/api/v1/swagger` z.B. unter ht
 
 ## Swagger Definitionen
 
+https://github.com/swaggo/swag
+
+Anmeldung Keycloak
+
 ### Route definieren
 Um in Swagger eine Route zu definieren, wird im Code zu dem Handler der Route folgende Kommentare gesetzt, welche `swaggo/swag` intepretiert. Anbei ein beispiel für die Route `/info`
 
