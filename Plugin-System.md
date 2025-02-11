@@ -5,7 +5,7 @@
 Das Backend bietet einen Endpunkt, über den sich Plugins registrieren können. Damit ein Plugin erfolgreich registriert werden kann, muss es sich zunächst mit einer Client ID und einem Client Secret am System authentifizieren. Nach erfolgreicher Registrierung erhält das Plugin folgende Authentifizierungs-Token:
 
 - **Access Token**: Wird für den Zugriff auf geschützte Ressourcen verwendet und hat eine begrenzte Lebensdauer.
-- **Refresh Token**: Ermöglicht die Erneuerung eines abgelaufenen Access Tokens, ohne dass eine erneute Authentifizierung notwendig ist.
+~~- **Refresh Token**: Ermöglicht die Erneuerung eines abgelaufenen Access Tokens, ohne dass eine erneute Authentifizierung notwendig ist.~~
 
 ### Laufzeitregistrierung und Heartbeat-Mechanismus
 Plugins können sich zur Laufzeit dynamisch am System registrieren. Um sicherzustellen, dass ein Plugin weiterhin aktiv ist, wird ein Heartbeat-Mechanismus verwendet.
@@ -54,6 +54,7 @@ Green Ecolution stellt ein Go-Package bereit, das die wichtigsten Standardfunkti
 
 - **Registrierung:** Automatische Anmeldung des Plugins am Backend.
 - **Heartbeat-Mechanismus:** Regelmäßiges Senden von Heartbeats, um die Aktivität des Plugins sicherzustellen.
+- **Authentifizierung und Token Refresh:** Plugin kann sich am Backend Registrieren. Zudem steht eine `RefreshToken` funktion bereits, welche einen neuen Token für das Plugin generiert.
 
 Das Package kann einfach in ein Go-Projekt integriert werden. Installation:
 
@@ -66,7 +67,6 @@ go get github.com/green-ecolution/green-ecolution-backend/pkg/plugin
 > `GOPROXY=direct go get github.com/green-ecolution/green-ecolution-backend/pkg/plugin@develop`
 
 Eine vollständige Dokumentation des Packages, inklusive Code-Beispielen und API-Beschreibungen, finden Sie unter folgendem Link: [GoDoc: Green Ecolution Plugin Package](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend)
-
 
 
 ## Frontend Plugin (react)
