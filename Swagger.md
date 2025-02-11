@@ -1,7 +1,7 @@
 ## Einführung
 
 ## Aufruf
-Die Swagger UI ist verfügbar unter `https://<url>/api/swagger` z.B. unter https://app.dev.green-ecolution.de/api/swagger
+Die Swagger UI ist verfügbar unter `https://<url>/api/v1/swagger` z.B. unter https://app.dev.green-ecolution.de/api/v1/swagger
 
 ## Swagger Definitionen
 
