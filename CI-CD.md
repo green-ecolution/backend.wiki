@@ -85,11 +85,11 @@ In this section provides an overview of specific GitHub Actions workflows that a
   - Sends a notification in Discord to a channel to inform about the review
 
 ### `test-migrations-on-pr.yaml`
-- Use: Verifies the integrity of PostgreSQL migrations and seed data to ensure the database schema is correctly modified and seeded
+- Use: Verifies the integrity of [PostgreSQL](https://www.postgresql.org/) migrations and seed data to ensure the database schema is correctly modified and seeded
 - Trigger: Activated on pull requests targeting the `develop` branch
 - Tasks:
   - Spins up a PostgreSQL service with the necessary environment variables
-  - Sets up dependencies and installs Goose (a database migration tool)
+  - Sets up dependencies and installs [Goose](https://github.com/pressly/goose) (a database migration tool)
   - Tests PostgreSQL migrations in multiple stages (up, down, reset)
   - Tests the application of seed data in the database to ensure proper initialization and validation
   - Verifies that seed data can also be correctly rolled back
