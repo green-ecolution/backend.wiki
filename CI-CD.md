@@ -11,4 +11,4 @@ In this section provides an overview of specific GitHub Actions workflows that a
 
 ## Used Workflows
 
-## `build-and-push-develop.yaml`
+### `build-and-push-develop.yaml`
