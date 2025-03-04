@@ -12,3 +12,11 @@ In this section provides an overview of specific GitHub Actions workflows that a
 ## Used Workflows
 
 ### `build-and-push-develop.yaml`
+### `build-and-push-production.yaml`
+### `build-and-push-stage.yaml`
+### `build-and-text-on-pr.yaml`
+### `generate-client-pkg.yaml`
+### `linter-on-pr.yaml`
+### `notify-on-new-issue.yaml`
+### `notify-on-reviewer-needed.yaml`
+### `test-migrations-on-pr.yaml`
