@@ -50,7 +50,7 @@ In this section provides an overview of specific GitHub Actions workflows that a
 - Tasks:
   - Builds the state of the PR
   - Executes all defined tests to ensure the integrity of the code
-  - Tests the pkg/client module
+  - Tests the `pkg/client` module
 
 ### `generate-client-pkg.yaml`
 
