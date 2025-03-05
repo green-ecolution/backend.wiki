@@ -9,7 +9,12 @@ https://github.com/swaggo/swag
 
 Anmeldung Keycloak
 
-### Route definieren
+![image](https://github.com/user-attachments/assets/5fd9185e-f905-4981-9575-6fe38dc1b888)
+
+
+
+
+### Route definieren (alt, sollte vielleicht weg)
 Um in Swagger eine Route zu definieren, wird im Code zu dem Handler der Route folgende Kommentare gesetzt, welche `swaggo/swag` intepretiert. Anbei ein beispiel für die Route `/info`
 
 ```go
