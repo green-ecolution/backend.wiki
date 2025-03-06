@@ -1,5 +1,3 @@
-## Database structure
-
 The database comprises seven main tables and three relationship tables that map the relationships between the main tables. The tables and their relationships are as follows:
 
 * **regions**: represents geographic regions
