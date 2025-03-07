@@ -1,6 +1,6 @@
 A scheduler automates the execution of tasks at predefined times or intervals. It is used to schedule recurring jobs, such as backups, report generation, or script execution, without manual intervention. Schedulers ensure that tasks run reliably and on time, improving efficiency and reducing the risk of human error in time-sensitive processes.
 
-This project also uses schedulers to automatically execute tasks at a specific time.
+This project also uses schedulers to automatically execute tasks at a specific time:
 
 ## Sensor Status Update
 
