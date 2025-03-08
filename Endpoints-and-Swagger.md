@@ -80,6 +80,9 @@ When Swagger processes this annotation, it generates:
 4. A list of possible HTTP response codes (`200`, `400`, `401`, `403`, `404`, `500`) with descriptions and expected response types.
 5. If authentication is required (e.g., Keycloak, OAuth2, JWT), Swagger will mark this endpoint as protected and prompt the user for authentication.
 
+![image](https://github.com/user-attachments/assets/10b7237f-f276-4cd3-aeec-3f6eef1a1cb9)
+
+
 ## 4. Defining Data Models in Swagger
 
 Swagger automatically understands data structures referenced in API routes. However, we can customize names for better readability.
@@ -119,53 +122,3 @@ Our system secures API access using **Keycloak**, an identity and access managem
 Here’s an example of the Keycloak authentication popup in Swagger:
 
 ![Keycloak Authentication](https://github.com/user-attachments/assets/5fd9185e-f905-4981-9575-6fe38dc1b888)
-
-
-----
-
-
-## Swagger Definitionen
-
-https://github.com/swaggo/swag
-
-Anmeldung Keycloak
-
-![image](https://github.com/user-attachments/assets/5fd9185e-f905-4981-9575-6fe38dc1b888)
-
-
-
-
-### Route definieren (alt, sollte vielleicht weg)
-Um in Swagger eine Route zu definieren, wird im Code zu dem Handler der Route folgende Kommentare gesetzt, welche `swaggo/swag` intepretiert. Anbei ein beispiel für die Route `/info`
-
-```go
-// @Summary		Get info about the app
-// @Description		Get info about the app and the server
-// @Id			get-app-info
-// @Tags		Info
-// @Produce		json
-// @Success		200	{object}	info.AppInfoResponse
-// @Failure		400	{object}	HTTPError
-// @Failure		401	{object}	HTTPError
-// @Failure		403	{object}	HTTPError
-// @Failure		404	{object}	HTTPError
-// @Failure		500	{object}	HTTPError
-// @Router		/info [get]
-func GetAppInfo(svc service.InfoService) fiber.Handler {
-	// ...
-}
-```
-
-### Entitäten definieren
-Swagger versteht die Entitäten, welche in der Route referenziert wird automatisch. Es ist dennoch gut, den Namen anzupassen, um den package Name von go nicht zu übernehmen. So würde das Objekt in Swagger mit `info.AppInfoResponse` aufgerufen werden. Mit dem Kommentar `// @Name AppInfo` aus dem lagen Namen, nützlich in der Anwendung einen kurzen Namen, welcher besser für die Aussenwelt passt. Das Objekt im Code sieht wie folgt aus:
-
-```go
-type AppInfoResponse struct {
-	Version   string         `json:"version"`
-	BuildTime string         `json:"buildTime"`
-	GoVersion string         `json:"goVersion"`
-	Git       GitResponse    `json:"git"`
-	Server    ServerResponse `json:"server"`
-} // @Name AppInfo
-
-```
