@@ -43,22 +43,34 @@ type MqttPayload struct {
 }
 ```
 
-To handle incoming messages, the system runs the `handleMqttMessage` function, which converts the raw MQTT payload into the `MqttPayload` struct before passing it for further processing:
+To handle incoming messages, the system runs the `convertToMqttPayloadResponse(msg MQTT.Message) (*sensor.MqttPayloadResponse, error)` function, which converts the raw MQTT payload into the `MqttPayload` struct before passing it for further processing:
 
 ```go
-func (m *Mqtt) handleMqttMessage(_ MQTT.Client, msg MQTT.Message) {
-    sensorData, err := m.convertToMqttPayloadResponse(msg)
-    if err != nil {
-        slog.Error("error converting mqtt payload", "error", err)
-        return
-    }
-
-    domainPayload := m.mapper.FromResponse(sensorData)
-    _, err = m.svc.SensorService.HandleMessage(context.Background(), domainPayload)
-    if err != nil {
-        slog.Error("error handling sensor message", "error", err)
-    }
-}
+	payload := &sensor.MqttPayloadResponse{
+		Device:      deviceName,
+		Battery:     batteryVoltage,
+		Humidity:    waterContent,
+		Temperature: temperature,
+		Latitude:    latitude,
+		Longitude:   longitude,
+		Watermarks: []sensor.WatermarkResponse{
+			{
+				Resistance: int(wm30Res),
+				Centibar:   int(wm30Cb),
+				Depth:      30,
+			},
+			{
+				Resistance: int(wm60Res),
+				Centibar:   int(wm60Cb),
+				Depth:      60,
+			},
+			{
+				Resistance: int(wm90Res),
+				Centibar:   int(wm90Cb),
+				Depth:      90,
+			},
+		},
+	}
 ```
 
 This function extracts sensor values, including temperature, humidity, location, battery voltage, and watermark sensor readings. Once mapped into the `MqttPayload` struct, the data is validated and stored in the database, ensuring seamless integration between TTN’s MQTT messages and our backend system.
