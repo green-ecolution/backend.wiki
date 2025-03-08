@@ -9,3 +9,5 @@ The architecture follows the Clean Architecture principle, ensuring separation o
 For dependency management, the project uses Go Modules, ensuring reproducible builds and clear version control. Testing is facilitated using `testing`, `testify`, and `mock` implementations.
 
 The backend is containerized with Docker, allowing easy deployment and scalability. Additionally, it integrates seamlessly with NixOS or QEMU for development and deployment automation.
+
+Weiter auf Go Tools eingehen und welche Tools benötigt werden, wenn nicht 1.24 benutzt wird (oder diesen Part vielleicht in Requirements?)
