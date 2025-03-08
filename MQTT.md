@@ -1,16 +1,15 @@
-**MQTT (Message Queuing Telemetry Transport)** is a lightweight messaging protocol commonly used in IoT. Its publish-subscribe model works as follows:
+MQTT (Message Queuing Telemetry Transport) is a lightweight messaging protocol commonly used in IoT. Its publish-subscribe model works as follows:
 
-- Publishers send data (messages) to an MQTT broker on specific “topics.”  
-- Subscribers tell the broker which topics they want to listen to. When new data is published to those topics, the broker delivers it to each subscriber.
+- **Publishers** send data (messages) to an MQTT broker on specific “topics.”
+- **Subscribers** tell the broker which topics they want to listen to. When new data is published to those topics, the broker delivers it to each subscriber.
 
 This model allows components to be decoupled. For example, sensors can publish data without needing to know which services or devices might be using it.
 
-
-**MQTT Example**
+### MQTT Example
 
 Imagine a temperature sensor publishing to a topic called `home/livingroom/temperature` every ten minutes. Another service interested in temperature changes subscribes to `home/livingroom/#`. The `#` wildcard means it will receive any messages under `home/livingroom/`, which can include temperature, humidity, or other reading types.
 
-**How We Use MQTT**
+### How We Use MQTT
 
 Our backend acts as an MQTT client, subscribing to the topic where TTN publishes sensor data. Below is an example of how we connect to the MQTT broker, set credentials, and listen for messages:
 
@@ -46,3 +45,23 @@ func (m *Mqtt) RunSubscriber(ctx context.Context) {
     <-ctx.Done()
     slog.Info("shutting down mqtt subscriber")
 }
+```
+Once subscribed, our system processes incoming messages to extract and store sensor data. The `handleMqttMessage` function is responsible for handling received messages, ensuring that sensor data is properly extracted and forwarded for processing:
+
+```go
+func (m *Mqtt) handleMqttMessage(_ MQTT.Client, msg MQTT.Message) {
+    sensorData, err := m.convertToMqttPayloadResponse(msg)
+    if err != nil {
+        slog.Error("error converting mqtt payload", "error", err)
+        return
+    }
+
+    domainPayload := m.mapper.FromResponse(sensorData)
+    _, err = m.svc.SensorService.HandleMessage(context.Background(), domainPayload)
+    if err != nil {
+        slog.Error("error handling sensor message", "error", err)
+    }
+}
+```
+
+To ensure a stable connection with the MQTT broker, our system includes logic to handle connection loss and automatic reconnection. The `opts.OnConnectionLost` function logs errors and helps manage network failures. Additionally, by using `token.Wait()`, we ensure that subscription attempts complete successfully before proceeding.
