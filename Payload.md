@@ -1,4 +1,6 @@
-Once **The Things Stack Cloud** has decoded the raw LoRaWAN data, it produces a JSON payload that our backend can easily interpret. Here is an example:
+
+
+Once **The Things Stack Cloud** has decoded the raw LoRaWAN data, it produces a JSON payload that our backend can easily interpret. This JSON contains sensor readings such as temperature, humidity, location, and battery voltage. Below is an example of the decoded payload:
 
 ```json
 {
@@ -21,7 +23,27 @@ Once **The Things Stack Cloud** has decoded the raw LoRaWAN data, it produces a 
 }
 ```
 
-In our backend, we subscribe to TTN’s MQTT topic to receive this JSON. We then process it with a function that converts the payload into a format that matches our domain model:
+In our backend, we subscribe to TTN’s MQTT topic to receive this JSON. Once received, we process it with a function that extracts and converts the data into a structured format that aligns with our backend domain model. The extracted data is mapped into the `MqttPayload` struct, which standardizes sensor values and allows for further processing within our system.
+
+```go
+type Watermark struct {
+    Centibar   int
+    Resistance int
+    Depth      int
+}
+
+type MqttPayload struct {
+    Device      string `validate:"required"`
+    Battery     float64
+    Humidity    float64
+    Temperature float64
+    Latitude    float64 `validate:"omitempty,min=-90,max=90"`
+    Longitude   float64 `validate:"omitempty,min=-180,max=180"`
+    Watermarks  []Watermark
+}
+```
+
+To handle incoming messages, the system runs the `handleMqttMessage` function, which converts the raw MQTT payload into the `MqttPayload` struct before passing it for further processing:
 
 ```go
 func (m *Mqtt) handleMqttMessage(_ MQTT.Client, msg MQTT.Message) {
@@ -39,3 +61,4 @@ func (m *Mqtt) handleMqttMessage(_ MQTT.Client, msg MQTT.Message) {
 }
 ```
 
+This function extracts sensor values, including temperature, humidity, location, battery voltage, and watermark sensor readings. Once mapped into the `MqttPayload` struct, the data is validated and stored in the database, ensuring seamless integration between TTN’s MQTT messages and our backend system.
