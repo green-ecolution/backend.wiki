@@ -43,6 +43,42 @@ func GetAppInfo(svc service.InfoService) fiber.Handler {
 	// ...
 }
 ```
+### Available API Endpoints
+- **`@Router /info [get]`**  
+  - Defines the API route `/info` and specifies that it supports the **GET** method.
+  - In the OpenAPI documentation, this will be listed under available endpoints.
+
+### Request and Response Structures
+- **`@Summary Get information about the app`**  
+  - Provides a short title summarizing the purpose of the API.
+- **`@Description Returns details about the app and server status`**  
+  - Gives a more detailed explanation of what the API does.
+- **`@Produce json`**  
+  - Specifies that the API response will be in **JSON format**.
+- **`@Success 200 {object} info.AppInfoResponse`**  
+  - Indicates that a successful response (`HTTP 200 OK`) will return a JSON object of type `info.AppInfoResponse`.
+
+### Authentication Methods
+- **`@Failure 401 {object} HTTPError`** (Unauthorized)  
+- **`@Failure 403 {object} HTTPError`** (Forbidden)  
+  - These indicate that authentication is required and define possible authorization errors.
+  - If **OAuth2 or JWT authentication** is applied globally, this route will inherit that security definition.
+
+### Possible Error Responses
+- **`@Failure 400 {object} HTTPError`** (Bad Request)  
+- **`@Failure 401 {object} HTTPError`** (Unauthorized)  
+- **`@Failure 403 {object} HTTPError`** (Forbidden)  
+- **`@Failure 404 {object} HTTPError`** (Not Found)  
+- **`@Failure 500 {object} HTTPError`** (Internal Server Error)  
+  - These annotations describe potential failure cases, allowing Swagger to generate a response schema for different error scenarios.
+
+### How This Appears in OpenAPI/Swagger UI
+When Swagger processes this annotation, it generates:
+1. A **GET** endpoint `/info` in the Swagger UI.
+2. A clear description of what the endpoint does.
+3. A structured response format indicating that the API returns **JSON**.
+4. A list of possible HTTP response codes (`200`, `400`, `401`, `403`, `404`, `500`) with descriptions and expected response types.
+5. If authentication is required (e.g., Keycloak, OAuth2, JWT), Swagger will mark this endpoint as protected and prompt the user for authentication.
 
 ## 4. Defining Data Models in Swagger
 
