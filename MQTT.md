@@ -6,11 +6,11 @@
 This model allows components to be decoupled. For example, sensors can publish data without needing to know which services or devices might be using it.
 
 
-## MQTT Example
+**MQTT Example**
 
 Imagine a temperature sensor publishing to a topic called `home/livingroom/temperature` every ten minutes. Another service interested in temperature changes subscribes to `home/livingroom/#`. The `#` wildcard means it will receive any messages under `home/livingroom/`, which can include temperature, humidity, or other reading types.
 
-## How We Use MQTT
+**How We Use MQTT**
 
 Our backend acts as an MQTT client, subscribing to the topic where TTN publishes sensor data. Below is an example of how we connect to the MQTT broker, set credentials, and listen for messages:
 
