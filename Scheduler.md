@@ -6,11 +6,11 @@ To implement a new scheduled task, the [generic scheduler](https://github.com/gr
 
 General scheduler tasks can be triggered in the `/internal/server/http/server.go` file.
 
-```bash
-# define scheduled task
-scheduler = worker.NewScheduler(1 * time.Minute, worker.SchedulerFunc(...))
+```go
+// define scheduled task
+scheduler := worker.NewScheduler(1 * time.Minute, worker.SchedulerFunc(...))
 
-# run scheduled task
+// run scheduled task
 scheduler.Run(ctx)
 ```
 
