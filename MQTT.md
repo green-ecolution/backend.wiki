@@ -1,0 +1,1 @@
+MQTT (Message Queuing Telemetry Transport) is a lightweight messaging protocol that many IoT setups use for sending data between devices and servers. It follows a publish-subscribe model, where devices (publishers) send data to an MQTT broker, and other applications (subscribers) receive the data by subscribing to a topic on that broker.
