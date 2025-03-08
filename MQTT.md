@@ -1,5 +1,3 @@
-## What is MQTT and How It Works
-
 **MQTT (Message Queuing Telemetry Transport)** is a lightweight messaging protocol commonly used in IoT. Its publish-subscribe model works as follows:
 
 - Publishers send data (messages) to an MQTT broker on specific “topics.”  
