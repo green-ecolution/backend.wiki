@@ -68,7 +68,7 @@ The typical workflow with sqlc in this project is as follows:
 ![image](https://github.com/user-attachments/assets/2fd2d1fa-91b3-443a-b353-80dd1a501cd3)
 
 
-For the `GetTreeByID` query shown earlier, sqlc generates the following Go function:
+For the `GetTreeByID` query shown earlier, sqlc generates the following Go function inside `trees.sql.go`:
 
 ```go
 func (q *Queries) GetTreeByID(ctx context.Context, id int32) (*Tree, error) {
