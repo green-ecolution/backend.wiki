@@ -4,7 +4,7 @@ In this project, we use **sqlc** to manage SQL queries and automatically generat
 
 ## 2. Repository layer  
 The entire repository layer is located in the `internal/storage` directory. Inside this directory, there are different repository packages, each representing a specific entity in the database. For example, there are separate repositories for **Tree**, **Vehicle**, **Region**, **Sensor**, and others.  
-Each repository is divided into different files, where each file handles a specific function. The `tree` repository, for example, has files like `get.go`, `create.go`, and `update.go`. These files handle different CRUD operations (Create, Read, Update, Delete) for trees.  
+~Each repository is divided into different files, where each file handles a specific function. The `tree` repository, for example, has files like `get.go`, `create.go`, and `update.go`. These files handle different CRUD operations (Create, Read, Update, Delete) for trees.~  
 
 The following diagram shows the storage layer in the project architecture:  
 
