@@ -16,6 +16,7 @@ The following diagram shows the storage layer in the project architecture:
 │   ├── server    # Server setup (HTTP, gRPC, etc.)
 │   ├── service   # Business logic
 │   ├── storage   # Database and repository layer
+│   │   ├── storage.go # Interfaces and repository definitions
 │   │   ├── postgres
 │   │   │   ├── _sqlc      # Automatically generated SQLC code
 │   │   │   ├── queries    # SQL query files
@@ -24,7 +25,7 @@ The following diagram shows the storage layer in the project architecture:
 │   │   │   │   ├── get.go
 │   │   │   │   ├── update.go
 │   │   │   │   ├── trees.go
-│   │   │   ├── storage.go # Interfaces and repository definitions
+|   |   ├── ... # other repo implementations
 └── main.go
 ```
 
