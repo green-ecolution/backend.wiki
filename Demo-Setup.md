@@ -17,3 +17,8 @@ s3 | Storing GPX navigation files | No | S3-compatible storage (e.g., AWS S3, Mi
 
 To enable one or more of these features, you can configure the appropriate environment variables in the Docker Compose file. Some sample configurations are commented out in the file. Please refer to the [[Configuration]] chapter for more details on how to configure the application.
 
+### Quick example
+```bash
+wget https://github.com/green-ecolution/green-ecolution-management/docker-compose.yaml
+docker compose up
+```
