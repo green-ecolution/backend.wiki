@@ -56,7 +56,3 @@
 
 ## Further Features
 1. [[Further Features]]
-1. [[Improve Routing]]
-1. [[Flowerbeds]]
-1. [[Images support]]
-1. [[Open Issues]]
