@@ -1,4 +1,4 @@
-Once our backend successfully decodes and validates the incoming `MQTT payload` from `The Things Stack Cloud (TTN)`, the structured sensor data is reliably stored and managed within our internal system for analysis and evaluation, enabling us to determine the `watering status` of individual trees and tree clusters.
+Once our backend successfully decodes and validates the incoming `MQTT payload` from `The Things Stack Cloud (TTN)`, the structured sensor data is reliably stored and managed within our internal system for analysis and evaluation. This data later enables us to determine the watering status of individual trees and tree clusters.
 
 The validated sensor data is first saved into a PostgreSQL database. Each sensor has a record in the `sensors` table. If the sensor does not already exist, we create a new record and save it in the database:
 
