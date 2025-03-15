@@ -15,5 +15,5 @@ mqtt | Receiving sensor data via MQTT | No | MQTT source providing data in the e
 routing | Calculating watering plan routes | No | Vroom and a routing service (e.g., Valhalla, OpenRouteService)
 s3 | Storing GPX navigation files | No | S3-compatible storage (e.g., AWS S3, Minio)
 
-
+To enable one or more of these features, you can configure the appropriate environment variables in the Docker Compose file. Some sample configurations are commented out in the file. Please refer to the [[Configuration]] chapter for more details on how to configure the application.
 
