@@ -62,3 +62,6 @@ s.publishNewSensorDataEvent(ctx, sensorData)
 ```
 
 This process ensures that sensor data is accurately stored, updated when necessary, and made available for analysis and real-time decision-making.
+
+### Data evaluation
+_`Absatz fehlt, wie die Sensordaten ausgewertet werden und daraus der Bewässerungszustand ermittelt wird → Sowohl erwähnen, dass der Bewässerungszustand von Bäumen als auch von Bewässerungsgruppen angepasst wird...`_
