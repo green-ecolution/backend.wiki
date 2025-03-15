@@ -1,0 +1,1 @@
+The system's behavior can be customized through a configuration file or environment variables. Below is an overview of the key configuration options and their purpose. The enviroment variable are defined with the prefix `GE` an a seperator `_`. So the following value `server.database.username` will be translated into `GE_SERVER_DATABASE_USERNAME`
