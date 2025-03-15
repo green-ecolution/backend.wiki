@@ -28,6 +28,7 @@
 1. [[MQTT]]
 1. [[Payload]]
 1. [[Data analysis]]
+1. [[Data Evaluation]]
 
 ## API Documentation
 1. [[Backend Client]]
