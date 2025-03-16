@@ -3,12 +3,12 @@ To accurately understand how the watering status of trees is calculated, our sys
 Since less centibar/kilopascal (kPa) indicates better soil moisture conditions, lower values are preferable. We determine the appropriate kPa values based on the age of the tree and use a **traffic-signal system** to help users easily understand the watering status:
 
 - **🟢Green**: Everything is fine, no watering needed.  
-- **🟠Orange**: Still fine, but watering may be needed soon.  
+- **🟡yellow**: Still fine, but watering may be needed soon.  
 - **🔴Red**: Watering is required.  
 
 The specific threshold values for each tree age are as follows:
 
-| **Tree Age** | Depth (cm) | 🟢Green (kPa) | 🟠Orange (kPa) | 🔴Red (kPa) |
+| **Tree Age** | Depth (cm) | 🟢Green (kPa) | 🟡yellow (kPa) | 🔴Red (kPa) |
 |-------------|-------------|----------------|-----------------|--------------|
 | **1st year**| 30,60,90 cm | <25            | 25–32           | >32          |
 | **2nd year**| 30 cm       | <62            | 62–80           | >80          |
@@ -22,7 +22,7 @@ The specific threshold values for each tree age are as follows:
 To simplify the evaluation, the following general rules apply:
 
 - If **all sensors** are in the green range 🟢 → No watering is needed.
-- If **any sensor** is in the orange range 🟠 → The tree is still fine, but may need watering soon.
+- If **any sensor** is in the yellow range 🟡 → The tree is still fine, but may need watering soon.
 - If **any sensor** is in the red range 🔴 → The tree must be watered immediately.
 
 
