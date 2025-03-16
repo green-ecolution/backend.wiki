@@ -2,6 +2,8 @@
 The repository layer acts as a bridge between the business logic (`service`) and the database (`storage`). It allows clean access to the database by organizing SQL queries and providing a structured API.  
 In this project, we use **sqlc** to manage SQL queries and automatically generate Go code. This makes database access easier and ensures type safety.  
 
+> **Anmerkung:** Repository ist mehr als nur die Schnittstelle zur Datenbank. Neben der Datenbank haben wir noch Repositories für das Routing mit Valhalla, Vroom und ORS, das Auth Repository für die Schnittstelle zu Keycloak und das S3 Repo für die S3 anbindung. Du beschreibst hier und auf der gesamten Seite nur die Datenbank und sqlc.
+
 ## 2. Repository layer  
 The entire repository layer is located in the `internal/storage` directory. Inside this directory, there are different repository packages, each representing a specific entity in the database. For example, there are separate repositories for **Tree**, **Vehicle**, **Region**, **Sensor**, and others.  
 ~Each repository is divided into different files, where each file handles a specific function. The `tree` repository, for example, has files like `get.go`, `create.go`, and `update.go`. These files handle different CRUD operations (Create, Read, Update, Delete) for trees.~  
@@ -41,6 +43,8 @@ type TreeRepository interface {
 }
 ```
 This definition ensures that every `TreeRepository` has methods to fetch all trees, fetch a tree by its ID, create a tree, update a tree, and delete a tree.
+
+> **Anmerkung:** Das ist falsch. Ja die implementierung der repos liegt in `internal/storage` aber für die Postgres Datenbank zusätzlich in `postgres`. Der Satz `each representing a specific entity in the database` ist auch verkehrt! Auch hier ist der Titel von diesen Kapitel irreführend, es gibt mehr repos als nur zur datenbank. 
 
 ## 3. Communication between Repository and PostgreSQL  
 Repositories communicate with the PostgreSQL database by executing SQL queries. These queries are not written directly in Go code but are placed in separate `.sql` files. This makes it easier to manage database logic separately from application logic.  
@@ -129,3 +133,6 @@ Here is what happens:
 2. The generated sqlc function `GetTreeByID` is called to fetch tree data from the database.
 3. Data mapping: SQL data is converted into a Go struct (`entities.Tree`) using `r.mapper.FromSql(row)`.
 4. The final `Tree` object is returned so it can be used further in the service layer.
+
+
+> **Anmerkung:** Ich finde diese Wiki Seite beschreibt nicht das, was es aussagen sollte. Wie bereits beschrieben sollte dieses Kapitel meiner Meinung nach mehr um die allgemein verwendeten Repositories gehen, nicht wie diese implementiert sind. Natürlich macht es sinn auch ein bisschen auf die Implementierung zu gehen, dann aber in einem extra Kapitel oder sogar eine eigene Seite. Und dann nicht nur auf die Datenbank sondern auch die anderen Repos. Entweder Teil wir das auf oder die Repos werden mit bei den jeweiligen Seiten (S3, Vroom, ...) beschrieben, dann macht der Titel von dieser Seite aber keinen Sinn. Vielleicht kann man auch auf diese Seite https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend/internal/storage verweisen wo ja alle notwendigen Repos und deren Funktion aufgeführt sind
