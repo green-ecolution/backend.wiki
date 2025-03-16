@@ -64,4 +64,6 @@ func (m *Mqtt) handleMqttMessage(_ MQTT.Client, msg MQTT.Message) {
 }
 ```
 
-To ensure a stable connection with the MQTT broker, our system includes logic to handle connection loss and automatic reconnection. The `opts.OnConnectionLost` function logs errors and helps manage network failures. Additionally, by using `token.Wait()`, we ensure that subscription attempts complete successfully before proceeding.
+~To ensure a stable connection with the MQTT broker, our system includes logic to handle connection loss and automatic reconnection. The `opts.OnConnectionLost` function logs errors and helps manage network failures. Additionally, by using `token.Wait()`, we ensure that subscription attempts complete successfully before proceeding.~
+
+> **Anmerkung:** Finde den letzen Satz bisschen unpassend und ich glaube auch nicht richtig, ich glaube nicht das wir versuchen bei einem connection lost automatisch neu zu verbinden. Der Satz mit dem `token.Wait()` ist sagt nicht wirklich etwas aus und kann meiner Meinung nach auch weg
