@@ -22,3 +22,5 @@ To enable one or more of these features, you can configure the appropriate envir
 wget https://github.com/green-ecolution/green-ecolution-management/docker-compose.yaml
 docker compose up
 ```
+
+The application is launched and can be accessed by typing http://localhost:8123
