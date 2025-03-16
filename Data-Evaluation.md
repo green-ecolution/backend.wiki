@@ -39,6 +39,7 @@ Each single tree may or may not be equipped with its own sensor box:
   If a tree does not have a sensor installed, our system cannot determine its current watering status. The status of such a tree remains **unknown** ⚪.
 
 
+![image](https://github.com/user-attachments/assets/99eff966-6746-4ab9-91a3-56f7ff98813e)
 
 
 ### Evaluation of Tree Clusters
@@ -70,6 +71,8 @@ To calculate the cluster's average soil moisture levels at each depth, the follo
 - **90 cm:** `(22 + 33 + 36) / 3 = 30 kPa`  
 
 (Note: Values after the decimal point are disregarded.)
+
+![image](https://github.com/user-attachments/assets/5fff217e-95c7-4e71-8524-d1bbb4c16c7c)
 
 ### Special Case: Clusters with Mixed Tree Ages
 
