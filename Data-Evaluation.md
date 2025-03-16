@@ -1,4 +1,4 @@
-To accurately understand how the watering status of trees is calculated, our system evaluates the sensor data following a clearly defined logic. We always rely on the latest sensor readings received from each sensor to determine the current status of trees. This evaluation is based on sensor readings at three depths: 30 cm, 60 cm, and 90 cm.
+To accurately understand how the watering status of trees is calculated, our system evaluates the sensor data following a clearly defined logic. We always rely on the latest sensor readings received from each sensor to determine the current status of trees. This evaluation is based on sensor readings at three depths: **30 cm, 60 cm, and 90 cm**.
 
 Since less centibar/kilopascal (kPa) indicates better soil moisture conditions, lower values are preferable. We determine the appropriate kPa values based on the age of the tree and use a **traffic-signal system** to help users easily understand the watering status:
 
