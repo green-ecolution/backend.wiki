@@ -36,7 +36,10 @@ Each single tree may or may not be equipped with its own sensor box:
   The sensor box contains three Watermark sensors, placed at depths of **30 cm**, **60 cm**, and **90 cm**. We use the most recent readings from these sensors to evaluate whether the tree currently requires watering. The evaluation criteria (threshold values) are defined based on the age of the tree (1st year, 2nd year, or 3rd year), as outlined above.
 
 - **Single tree without sensor**:  
-  If a tree does not have a sensor installed, our system cannot determine its current watering status. The status of such a tree remains **unknown**.
+  If a tree does not have a sensor installed, our system cannot determine its current watering status. The status of such a tree remains **unknown** ⚪.
+
+
+
 
 ### Evaluation of Tree Clusters
 
