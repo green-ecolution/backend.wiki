@@ -14,7 +14,7 @@ scheduler := worker.NewScheduler(1 * time.Minute, worker.SchedulerFunc(...))
 scheduler.Run(ctx)
 ```
 
-**Anmerkung:** wir haben mehrere Möglichkeiten, den scheduler zu mit Logik zu bedienen, entweder mit dieser Funktion oder mit einem Struct, das könnte man hier vielleicht noch erwähnen
+> **Anmerkung:** wir haben mehrere Möglichkeiten, den scheduler zu mit Logik zu bedienen, entweder mit dieser Funktion oder mit einem Struct, das könnte man hier vielleicht noch erwähnen
 
 ## Already implemented scheduler tasks
 
