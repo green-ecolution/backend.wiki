@@ -10,7 +10,7 @@ By default, some features are disabled in the provided Docker Compose setup. To 
 
 | Service | Purpose                            | Enabled by Default? | Required External Service                                                    |
 | ------- | ---------------------------------- | ------------------- | ---------------------------------------------------------------------------- |
-| auth    | User authentication and management | No                  | [[OIDC Provider]] (e.g., Keycloak), see                                      |
+| auth    | User authentication and management | No                  | [[OIDC Provider]] (e.g., Keycloak)                                     |
 | mqtt    | Receiving sensor data via MQTT     | No                  | [[MQTT]] source providing data in the expected format                        |
 | routing | Calculating watering plan routes   | No                  | [[Vroom]] and a routing service (e.g., [[Valhalla]], [[Open Route Service]]) |
 | s3      | Storing GPX navigation files       | No                  | [[S3]] compatible storage (e.g., AWS S3, Minio)                              |
