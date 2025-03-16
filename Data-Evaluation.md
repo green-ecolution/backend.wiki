@@ -21,9 +21,9 @@ The specific threshold values for each tree age are as follows:
 
 To simplify the evaluation, the following general rules apply:
 
-- If all sensors are in the green range 🟢 → No watering is needed.
-- If any sensor is in the orange range 🟠 → The tree is still fine, but may need watering soon.
-- If any sensor is in the red range 🔴 → The tree must be watered immediately.
+- If **all sensors** are in the green range 🟢 → No watering is needed.
+- If **any sensor** is in the orange range 🟠 → The tree is still fine, but may need watering soon.
+- If **any sensor** is in the red range 🔴 → The tree must be watered immediately.
 
 
 The evaluation logic is applied differently for single trees and tree clusters, as described below:
