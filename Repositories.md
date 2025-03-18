@@ -53,12 +53,12 @@ Routing repositories help **find the fastest routes, calculate distances, and op
 ### OpenRouteService (ORS) 
  - ORS plans routes based on different transport types, such as **cars, bikes, or walking**. It also considers **road restrictions**, ensuring that watering trucks follow **suitable routes**.
 
- - **Example: **avoiding low bridges and restricted roads** when planning watering routes.
+ - Example: **avoiding low bridges and restricted roads** when planning watering routes.
 
 ### Valhalla  
   - Valhalla dynamically **adjusts routes based on live traffic conditions**. If a road is blocked or congested, the system finds a better route in real-time. It can also estimate **how far a truck can travel within a set time**.
 
- - **Example: **checking which trees can be reached within 15 minutes**, helping to plan **efficient watering schedules**.
+ - Example: **checking which trees can be reached within 15 minutes**, helping to plan **efficient watering schedules**.
 
 ### VROOM  
  - VROOM optimizes **multi-vehicle and multi-stop routes**, ensuring that watering trucks **cover all assigned trees with minimal travel distance**. It assigns jobs to the **nearest available vehicle**, reducing **fuel consumption and time**.
