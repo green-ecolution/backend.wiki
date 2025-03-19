@@ -2,10 +2,10 @@ The **repository layer** in our system serves as a bridge between the **business
 
 | Repository              | Purpose                                      | Location            |
 |-------------------------|----------------------------------------------|---------------------|
-| **Database Repositories** | Manage PostgreSQL access via sqlc         | `storage/postgres/` |
-| **Routing Repositories**  | Handle route planning via Valhalla, Vroom, ORS | `storage/routing/`  |
-| **Auth Repository**       | Connects to Keycloak for authentication     | `storage/auth/`     |
-| **S3 Repository**        | Manages interactions with AWS S3            | `storage/s3/`       |
+| **Database Repositories** | Manage PostgreSQL access via sqlc         | storage/postgres/ |
+| **Routing Repositories**  | Handle route planning via Valhalla, Vroom, ORS | storage/routing/  |
+| **Auth Repository**       | Connects to Keycloak for authentication     | storage/auth/    |
+| **S3 Repository**        | Manages interactions with AWS S3            | storage/s3/      |
 
 ### Overview of Directory Structure:
 
