@@ -1,4 +1,4 @@
-The repository layer in our system serves as a bridge between the business logic and various external services. It is responsible for managing data access and interactions with different storage and processing components. The repository layer consists of several key components:
+The **repository layer** in our system serves as a bridge between the **business logic** and **various external services**. It is responsible for managing data access and interactions with different storage and processing components. The repository layer consists of several key components:
 
 | Repository              | Purpose                                      | Location            |
 |-------------------------|----------------------------------------------|---------------------|
