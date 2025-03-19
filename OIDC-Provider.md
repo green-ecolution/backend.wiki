@@ -108,3 +108,26 @@ This process ensures that users stay logged in without needing to re-enter their
 
 
 
+### **User and Role Management with Keycloak**  
+
+In addition to authentication, Keycloak also **manages users and roles**. New users are created via the Keycloak API and receive a unique user ID and a password. Additionally, user roles are assigned to define what permissions a user has.
+ 
+
+```go
+userID, err := client.CreateUser(ctx, clientToken.AccessToken, r.cfg.OidcProvider.DomainName, *keyCloakUser)
+
+client.SetPassword(ctx, clientToken.AccessToken, userID, r.cfg.OidcProvider.DomainName, password, false)
+```
+
+Our system can retrieve a **list of all users**, **filter users by roles**, or identify them by their IDs. If a user is deactivated, they lose access to the system.
+
+```go
+client.GetUsers(ctx, token.AccessToken, r.cfg.OidcProvider.DomainName, gocloak.GetUsersParams{})
+
+client.GetUserByID(ctx, token.AccessToken, r.cfg.OidcProvider.DomainName, id)
+
+client.Logout(ctx, r.cfg.OidcProvider.Frontend.ClientID, r.cfg.OidcProvider.Frontend.ClientSecret, r.cfg.OidcProvider.DomainName, refreshToken)
+
+```
+
+Die Verwendung von Keycloak als OIDC Provider verbessert die Sicherheit, vereinfacht die Benutzer- und Rollenverwaltung und ermöglicht eine effiziente Token-basierte Zugriffskontrolle.
