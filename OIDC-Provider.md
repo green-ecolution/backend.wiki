@@ -131,3 +131,6 @@ client.Logout(ctx, r.cfg.OidcProvider.Frontend.ClientID, r.cfg.OidcProvider.Fron
 ```
 
 Die Verwendung von Keycloak als OIDC Provider verbessert die Sicherheit, vereinfacht die Benutzer- und Rollenverwaltung und ermöglicht eine effiziente Token-basierte Zugriffskontrolle.
+
+
+> **Anmerkung** Kon beschreibt weiter Keycloak webseite (attribute, rollen) ...
