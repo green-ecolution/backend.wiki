@@ -39,7 +39,7 @@ type Task struct {
 func (t *Task) Do(ctx context.Context) error {
     // Logik hier
 }
-scheduler := NewScheduler(5*time.Minute, &Task{})
+scheduler := worker.NewScheduler(5*time.Minute, &Task{})
 go scheduler.Run(ctx)
 
 ```
