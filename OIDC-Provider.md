@@ -21,4 +21,46 @@ type OidcProvider struct {
 	Frontend   OidcClient    `mapstructure:"frontend"`
 	Backend    OidcClient    `mapstructure:"backend"`
 }
+```
 
+Our system uses **gocloak**, a Go client library designed to interact with the **Keycloak REST API**. gocloak allows direct and structured communication with Keycloak without needing manual HTTP requests.  
+
+It provides an easy way to handle:  
+- **Authentication** (logging in users)  
+- **Token management** (handling access and refresh tokens)  
+- **User and role management** (assigning roles and permissions)  
+- **Session control** (managing user sessions)  
+
+The library we use is:  
+`"github.com/Nerzal/gocloak/v13"`
+
+### Authentication Process with Keycloak  
+
+#### Login Request and Redirection to the Keycloak Login Page  
+
+The user wants to log in. The **frontend** sends a request to our **backend** to get the **Keycloak login URL**. Our backend generates this URL and returns it to the frontend.  
+
+Here is the login handler for generating the **login URL**:  
+
+```go
+func Login(svc service.AuthService) fiber.Handler {
+	return func(c *fiber.Ctx) error {
+		ctx := c.Context()
+		redirectURL, err := url.ParseRequestURI(c.Query("redirect_url"))
+		if err != nil {
+			return errorhandler.HandleError(service.NewError(service.BadRequest, errors.Wrap(err, "failed to parse redirect url").Error()))
+		}
+
+		req := domain.LoginRequest{
+			RedirectURL: redirectURL,
+		}
+
+		resp := svc.LoginRequest(ctx, &req)
+		response := entities.LoginResponse{
+			LoginURL: resp.LoginURL.String(),
+		}
+
+		return c.JSON(response)
+	}
+}
+```
