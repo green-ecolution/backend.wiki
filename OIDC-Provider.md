@@ -81,3 +81,30 @@ Keycloak then verifies the request and returns:
 - A **Refresh Token** (used to get a new Access Token when the old one expires)  
 
 The **Access Token** is attached to every API request to prove that the user is authorized. However, it is **only valid for a limited time**.  
+
+#### Checking Token Validity and Refreshing the Token  
+
+Before accepting an API request, our system checks if the **Access Token is still valid**. This is done using **Token Introspection**, where the token is sent to **Keycloak** for validation.  
+
+```go
+rptResult, err := client.RetrospectToken(ctx, token, r.cfg.OidcProvider.Frontend.ClientID, r.cfg.OidcProvider.Frontend.ClientSecret, r.cfg.OidcProvider.DomainName)
+if err != nil {
+	log.Error("failed to retrospect given token", "error", err, "token", token)
+	return nil, err
+}
+```
+
+If the Access Token has expired, the system checks if the Refresh Token is still valid. If so, a new Access Token can be requested from Keycloak, without the user needing to log in again.
+```go 
+client := gocloak.NewClient(r.cfg.OidcProvider.BaseURL)
+
+token, err := client.RefreshToken(ctx, refreshToken, r.cfg.OidcProvider.Frontend.ClientID, r.cfg.OidcProvider.Frontend.ClientSecret, r.cfg.OidcProvider.DomainName)
+if err != nil {
+	log.Error("failed to refresh given token", "error", err, "refresh_token", refreshToken)
+	return nil, err
+}
+```
+This process ensures that users stay logged in without needing to re-enter their credentials every time their token expires.
+
+
+
