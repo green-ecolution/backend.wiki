@@ -16,6 +16,34 @@ scheduler.Run(ctx)
 
 > **Anmerkung:** wir haben mehrere Möglichkeiten, den scheduler zu mit Logik zu bedienen, entweder mit dieser Funktion oder mit einem Struct, das könnte man hier vielleicht noch erwähnen
 
+> **Anmerkung:** Es wäre vielleicht gut zu erwähnen, dass die Funktion, welche die Logik enthält und als Parameter übergeben wird, die Signatur `Do(context.Context) error` haben muss.
+
+
+> **Anmerkung:** Es könnte hilfreich sein, klar darauf hinzuweisen, dass man den Scheduler mit dem übergebenen Context den Scheduler beenden kann:
+```go 
+ ctx, cancel := context.WithCancel(context.Background())
+ go scheduler.Run(ctx)
+
+ // Zum Stoppen:
+ cancel()
+```
+
+> **Anmerkung:** Cedrik meint folgendes:
+> Variante 2:
+
+```go
+type Task struct {
+    // Felder hier
+}
+
+func (t *Task) Do(ctx context.Context) error {
+    // Logik hier
+}
+scheduler := NewScheduler(5*time.Minute, &Task{})
+go scheduler.Run(ctx)
+
+```
+
 ## Already implemented scheduler tasks
 
 This project also uses schedulers to automatically execute tasks at a specific time:
