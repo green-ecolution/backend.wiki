@@ -64,3 +64,20 @@ func Login(svc service.AuthService) fiber.Handler {
 	}
 }
 ```
+
+Via the **login URL** the user will be redirected to the **Keycloak login page**. There, they enter their username and password. If the login is successful, Keycloak redirects the user back to the web application (frontend).
+
+#### Exchanging the Authorization Code for an Access Token  
+
+After a successful login, **Keycloak redirects the user** to the previously provided **redirect URL**. Along with this redirection, **an authorization code** is sent.  
+
+Our backend receives this **authorization code** and sends it back to **Keycloak**, along with:  
+- The **Client ID**  
+- The **Client Secret**  
+- The **Redirect URL**  
+
+Keycloak then verifies the request and returns:  
+- An **Access Token** (used to authenticate API requests)  
+- A **Refresh Token** (used to get a new Access Token when the old one expires)  
+
+The **Access Token** is attached to every API request to prove that the user is authorized. However, it is **only valid for a limited time**.  
