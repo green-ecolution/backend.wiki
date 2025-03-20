@@ -113,3 +113,7 @@ Once a GPX file is generated, it is made accessible via a **URL** and stored in 
 - Controls file access via presigned URLs to prevent unauthorized access.  
 
 > **Anmerkung:** das gleiche auch hier: Das sollte vielleicht in das S3 Kapitel
+
+
+
+> **Generelle Anmerkung:** Mich irritieren die ganzen fett geschriebenen Teile im Satz, da werden Teile fett geschrieben, die keine große bedeutung haben, ich bin dafür diese zu entfernen und nur mit bedacht zu verwenden, also bei Wörtern, bei denen es wirklich sinn macht, diese zu betonen
