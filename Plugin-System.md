@@ -1,83 +1,92 @@
 ![image](https://github.com/user-attachments/assets/95f8cd16-e2c9-4873-8fce-e82c4c3d4f6a)
 
+## Architecture
 
-## Architektur
-Das Backend bietet einen Endpunkt, über den sich Plugins registrieren können. Damit ein Plugin erfolgreich registriert werden kann, muss es sich zunächst mit einer Client ID und einem Client Secret am System authentifizieren. Nach erfolgreicher Registrierung erhält das Plugin folgende Authentifizierungs-Token:
+The backend provides an endpoint where plugins can dynamically register at runtime. This means that new plugins can be integrated into the system without requiring a restart or manual configuration. To successfully register, a plugin must authenticate using a **Client ID** and **Client Secret**. Once registered, the plugin gains access to backend functionalities and receives the following authentication tokens:
 
-- **Access Token**: Wird für den Zugriff auf geschützte Ressourcen verwendet und hat eine begrenzte Lebensdauer.
-~~- **Refresh Token**: Ermöglicht die Erneuerung eines abgelaufenen Access Tokens, ohne dass eine erneute Authentifizierung notwendig ist.~~
+- **Access Token**: Used to access protected resources and has a limited lifespan.
 
-Provider und Additional Information erläutern...
-Provider => eindeutiger Key zum Plugin (z.B. slug)
-Additional Info => beliebige json informationen können hier gespeichert werden
+With this access token, the plugin can send requests to the backend via the API interface. This allows the plugin to interact with backend services, retrieve necessary data, and perform authorized operations within the system. The token must be included in the request headers to authenticate each API call.
 
-### Laufzeitregistrierung und Heartbeat-Mechanismus
-Plugins können sich zur Laufzeit dynamisch am System registrieren. Um sicherzustellen, dass ein Plugin weiterhin aktiv ist, wird ein Heartbeat-Mechanismus verwendet.
+Additionally, each plugin registration includes:
 
-- **Heartbeat-Funktionalität**: Ein registriertes Plugin sendet in regelmäßigen Abständen (z. B. jede Minute) ein Heartbeat-Signal an das Backend.
-- **Deregistrierung**: Bleibt der Heartbeat eines Plugins aus (z. B. über ein definiertes Intervall hinaus), wird das Plugin als inaktiv markiert, automatisch deregistriert und aus der Plugin-Liste entfernt.
+- **Provider**: A unique key identifying the plugin (e.g., a slug). The provider allows the system and the plugin to establish a clear ownership structure, ensuring that specific entities are managed by the appropriate plugin.
+- **Additional Information**: Arbitrary JSON data that can store extra metadata about the plugin. This field follows a key-value structure (`map[string]any`), enabling plugins to store various relevant details. For example, a plugin can track which entities it manages versus those stored in the main system, enhancing integration and data consistency.
 
-### Plugin Parameter
+### Runtime Registration and Heartbeat Mechanism
 
-| Parameter | Beschreibung |
-| --------- | ------------ |
-|Slug	    | Der Teil der URL, unter dem das Plugin erreichbar ist (z. B. `/api/v1/plugin/[slug]`).
-|Name	    | Der Name des Plugins, der zur Identifikation dient.
-|Version    | Die Version des Plugins, um Kompatibilität sicherzustellen.
-|Description	| Eine kurze Beschreibung des Plugins und seiner Funktionalität.
-|PluginHostPath	| Die Host-Adresse des Plugins, z. B. `https://plugin.xyz.com`.
+Plugins can be dynamically registered at runtime. To ensure that a plugin remains active, the system employs a **heartbeat mechanism**.
 
-### Reverse-Proxy-Integration
-Das Backend nutzt einen internen Reverse Proxy, um Anfragen, die an Plugins gerichtet sind, transparent weiterzuleiten.
-Der Prozess funktioniert wie folgt:
+- **Heartbeat Functionality**: A registered plugin periodically (e.g., every minute) sends a heartbeat signal to the backend.
+- **Deregistration**: If a plugin fails to send a heartbeat signal within a defined interval, it is marked as inactive, automatically deregistered, and removed from the plugin list. Additionally, a plugin can proactively deregister itself by sending an `unregister` request to the backend, ensuring it is properly removed from the system.
 
-1. Ein Plugin hostet seine Funktionalität beispielsweise unter `https://plugin.xyz.com`.
-2. Das Backend ist erreichbar unter `https://app.green-ecolution.de`.
-3. Kommt eine Anfrage an die URL `https://app.green-ecolution.de/api/v1/plugin/[slug]` (wobei `[slug]` der spezifische Slug des Plugins ist), wird diese Anfrage automatisch über den Reverse Proxy an die Adresse des Plugins (z. B. `https://plugin.xyz.com`) weitergeleitet.
+## Plugin Parameters
 
+| Parameter          | Description                                                                               |
+| ------------------ | ----------------------------------------------------------------------------------------- |
+| **Slug**           | The part of the URL under which the plugin is accessible (e.g., `/api/v1/plugin/[slug]`). |
+| **Name**           | The name of the plugin used for identification.                                           |
+| **Version**        | The version of the plugin to ensure compatibility.                                        |
+| **Description**    | A short description of the plugin and its functionality.                                  |
+| **Plugin Host Path** | The host address of the plugin, e.g., `https://plugin.xyz.com`.                           |
 
-**Beispiel**
-Ein Plugin mit dem Slug `csv_import` hostet seine Funktionalität unter `https://csv.example.com`. Wenn ein Nutzer eine Anfrage an folgende URL stellt:
+## Reverse Proxy Integration
+
+The backend uses an internal **reverse proxy** to transparently forward requests directed at plugins. This process works as follows:
+
+1. A plugin hosts its functionality at `https://plugin.xyz.com`.
+2. The backend is accessible at `https://app.green-ecolution.de`.
+3. When a request is sent to `https://app.green-ecolution.de/api/v1/plugin/[slug]` (where `[slug]` is the unique identifier of the plugin), the request is automatically forwarded to the plugin's host address (`https://plugin.xyz.com`).
+
+### Example
+
+A plugin with the slug `csv_import` is hosted at `https://csv.example.com`. If a user sends a request to:
 
 ```
 https://app.green-ecolution.de/api/v1/plugin/csv_import
 ```
 
-... leitet das Backend die Anfrage intern an:
+... the backend internally redirects the request to:
 
 ```
 https://csv.example.com
 ```
 
-## Plugin erstellen
+## Creating a Plugin
 
-### Server
+### Server Implementation
 
-#### Go package
-Green Ecolution stellt ein Go-Package bereit, das die wichtigsten Standardfunktionen für die Plugin-Integration implementiert. Dazu gehören unter anderem:
+#### Go Package
 
-- **Registrierung:** Automatische Anmeldung des Plugins am Backend.
-- **Heartbeat-Mechanismus:** Regelmäßiges Senden von Heartbeats, um die Aktivität des Plugins sicherzustellen.
-- **Authentifizierung und Token Refresh:** Plugin kann sich am Backend Registrieren. Zudem steht eine `RefreshToken` funktion bereits, welche einen neuen Token für das Plugin generiert.
+Green Ecolution provides a Go package that simplifies plugin integration by implementing essential functionality, including:
 
-Das Package kann einfach in ein Go-Projekt integriert werden. Installation:
+- **Registration**: Automatic plugin registration with the backend.
+- **Heartbeat Mechanism**: Regular heartbeat signals to maintain active status.
+- **Authentication & Token Refresh**: Plugins can register with the backend and refresh tokens automatically.
 
+Installation:
 ```bash
 go get github.com/green-ecolution/green-ecolution-backend/pkg/plugin
 ```
 
-> [!NOTE]  
-> Das Go-Package ist aktuell noch nicht final veröffentlicht. Während der Entwicklungsphase muss es wie folgt importiert werden, um direkt auf die entsprechende Develop-Branch-Version zuzugreifen: <br/>
-> `GOPROXY=direct go get github.com/green-ecolution/green-ecolution-backend/pkg/plugin@develop`
+For full documentation, including code examples and API descriptions, visit: 
+[GoDoc: Green Ecolution Plugin Package](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend/pkg/plugin)
 
-Eine vollständige Dokumentation des Packages, inklusive Code-Beispielen und API-Beschreibungen, finden Sie unter folgendem Link: [GoDoc: Green Ecolution Plugin Package](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend/pkg/plugin)
+> [!NOTE]\
+> Additional to the plugin Go package, Green Ecolution provides a package with the client implentation, see: [GoDoc: Green Ecolution Client Package](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend/pkg/client)
+>
 
+## Frontend Plugin (React)
 
-## Frontend Plugin (react)
+Dependencies:
+- `"@green-ecolution/plugin-interface": "^0.0.1"`
 
-- `"@green-ecolution/plugin-interface": "^0.0.1"` -> dependecies
-- `"@module-federation/vite": "^1.1.9",` -> devDependencies
-- react version muss mit frontend identisch sein (aktuell `"react": "^18.3.1"` und `"react-dom": "^18.3.1"`)
+Dev Dependencies:
+- `"@module-federation/vite": "^1.1.9"
+
+The React version must match the main frontend version (currently "react": "^18.3.1" and "react-dom": "^18.3.1").
+
+### Example Vite Configuration
 
 ```js
 import { defineConfig } from 'vite'
