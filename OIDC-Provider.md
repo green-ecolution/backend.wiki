@@ -9,6 +9,8 @@ Our system uses **Keycloak** as an OIDC provider. Keycloak is an open-source too
 - Authentication and token endpoints  
 - Client IDs and secrets for the frontend and backend  
 
+> **Anmerkung**: Ich würde hier nicht auf Keycloak eingehen. Keycloak ist nur ein Weg (derzeit auch der einzige, den wir unterstützen), einen OIDC Provider anzubinden. Ich möchte dieses Kapitel allgemein halten, so dass nur allgemeine OIDC Provider besprochen werden. Sollten andere OIDC Provider unterstützt werden, wird die gleiche Konfiguration verwendet, nicht nur für keycloak. Keycloak kann meinetwegen auch ein eigenes Kapitel bekommen, wenn darauf eingegangen werden soll... Ich betrachte diese Dinge gerne aus der Perspektive der Implementierung von Repositories. Ein Repository im Allgemeinen weiß nicht, wie genau es implementiert ist (ob nun Keycloak oder ein anderer OIDC Provider), sondern nur, welche Funktionen dieser OIDC Provider enthalten muss. Und ein Kapitel, in dem es nur um Keycloak geht, ist dann das Padong zur Implementierung der Schnittstelle, wo genau über diese Sache geschrieben werden kann (ich hoffe, mein Vergleich zwischen Repositories und Dokumentation ist verständlich)
+
 Here is the struct used for this configuration in our system:
 
 ```go
