@@ -1,11 +1,11 @@
 The **repository layer** in our system serves as a bridge between the **business logic** and **various external services**. It is responsible for managing data access and interactions with different storage and processing components. The repository layer consists of several key components:
 
-| Repository              | Purpose                                      | Location            |
-|-------------------------|----------------------------------------------|---------------------|
-| **Database Repositories** | Manage PostgreSQL access via sqlc         | storage/postgres/ |
-| **Routing Repositories**  | Handle route planning via Valhalla, Vroom, ORS | storage/routing/  |
-| **Auth Repository**       | Connects to Keycloak for authentication     | storage/auth/    |
-| **S3 Repository**        | Manages interactions with AWS S3            | storage/s3/      |
+| Repository              | Purpose                                      | 
+|-------------------------|----------------------------------------------|
+| **Database Repositories** | Manage database access          | 
+| **Routing Repositories**  | Handle route optimizing and planning  | 
+| **Auth Repository**       | Connects to OIDC Provider for authentication     |
+| **S3 Repository**        | Manages interactions with S3 Buckets            | 
 
 ### Overview of Directory Structure:
 
@@ -18,8 +18,8 @@ The **repository layer** in our system serves as a bridge between the **business
 │   ├── storage   # Repository layer
 │   │   ├── storage.go  # Interfaces and repository definitions
 │   │   ├── postgres    # Database repositories
-│   │   ├── routing     # Routing repositories (Valhalla, Vroom, ORS)
-│   │   ├── auth        # Authentication repository (Keycloak)
+│   │   ├── routing     # Routing repositories
+│   │   ├── auth        # Authentication repository
 │   │   ├── s3          # Object storage (S3)
 │   ├── ...
 └── main.go
