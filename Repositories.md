@@ -42,6 +42,7 @@ This query includes a `-- name:` tag, which `sqlc` uses to generate a correspond
 
 This approach improves **maintainability** by keeping database queries separate from business logic.
 
+> **Anmerkung:** Vielleicht sollten wird noch erwähnen, warum wir sqlc nutzen und kein ORM
 
 ## Routing Repositories
 
@@ -49,6 +50,7 @@ We use **routing repositories** to plan the best routes for **watering trucks** 
 
 Routing repositories help **find the fastest routes, calculate distances, and optimize trips**. Instead of handling complicated routing logic manually, our system uses three **external routing services** to do the work:
 
+> **Anmerkung:** Ich würde diesen Satz "Instead of handling complicated routing logic manually" umschreiben oder begründen, warum wir auf externe routing services setzten, der Satz alleine klickt ein bisschen traurig.
 
 ### OpenRouteService (ORS) 
  - ORS plans routes based on different transport types, such as **cars, bikes, or walking**. It also considers **road restrictions**, ensuring that watering trucks follow **suitable routes**.
@@ -68,6 +70,7 @@ Routing repositories help **find the fastest routes, calculate distances, and op
 
 By combining these routing services, **Green Ecolution** ensures that trees **receive water at the right time**, using the **best routes**, and with **minimal waste of resources**.  
 
+> **Anmerkung**: Hier wúrde ich nicht weiter auf die einzelnen tatsächlichen implementierungen eingehen, das kann in den jeweiligen Kapitel die wir dazu haben passieren, aber das ist schon mal etwas an text, was einfach in die Kapitel verschoben werden kann :+1: 
 
 ## Authentication Repository
 
@@ -108,3 +111,5 @@ Once a GPX file is generated, it is made accessible via a **URL** and stored in 
 - Stores a large number of GPX files without performance issues.  
 - Provides file access at any time, independent of server load.  
 - Controls file access via presigned URLs to prevent unauthorized access.  
+
+> **Anmerkung:** das gleiche auch hier: Das sollte vielleicht in das S3 Kapitel
