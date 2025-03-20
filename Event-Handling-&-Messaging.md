@@ -1,5 +1,10 @@
-## Event system in general
-Was sind Events, was sind Subscriber, wie ist das alles grob aufgebaut, um einen überblick zu bekommen
+The backend employs an event-driven messaging system to manage complex dependencies efficiently. This approach allows different parts of the application to communicate asynchronously, reducing direct dependencies between components. By using events, the system can be more modular, scalable, and easier to maintain. It ensures that features can evolve independently while still responding to system-wide changes in a structured and reliable manner. 
+
+## Overview: Events and Subscribers
+- **Events** represent significant actions or state changes within the system.
+- **Subscribers** listen for specific events and execute predefined logic in response.
+- **Event Dispatching** allows the system to propagate changes without tightly coupling components.
+This setup facilitates extensibility, enabling new features to be added without modifying existing logic extensively.
 
 ## List of all events
 |Name|Triggered When|
@@ -8,17 +13,17 @@ Was sind Events, was sind Subscriber, wie ist das alles grob aufgebaut, um einen
 |`create tree` | When a new tree is added to the database manually or via an import |
 |`delete tree` | When a tree is deleted due to removal, errors, or other administrative actions |
 |`update tree cluster` | When a tree cluster's data is modified by a user or automated system |
-|`receive sensor data` | When new sensor data is received from an IoT device |
+|`receive sensor dataas Backend ` | When new sensor data is received from an IoT device |
 |`update watering plan` | When a watering plan is modified by a user or automated system |
 
 ## How to create new events?
-1. neuen `EventType` hinzufügen
-2. neues event struct erstellen, welches das struct `BasicEvent` erweitert und mit benötigten attributen (prev/new/...)
-3. Subscriber struct erstellen, welches das interface `Subscriber` implementiert. Hier wird entschieden, welche Methode aufgerufen werden soll
+1. Define a new `EventType`.
+2. Create an event struct extending `BasicEvent`, including necessary attributes (e.g., previous and new states).
+3. Implement a subscriber struct that conforms to the `Subscriber` interface. This determines how the event is processed.
 
-
-
+### Example
 ```go
+// TODO: Add go through comments
 type EventUpdateTree struct {
   BasicEvent
   Prev         *Tree
@@ -47,11 +52,13 @@ func (s *UpdateTreeSubscriber) HandleEvent(ctx context.Context, e entities.Event
 ```
 
 ## How to listen to an event?
-über subscriber kann auf events gehört werden.
+Subscribers register themselves to listen for specific events and handle them asynchronously.
 
-Wie starte ich einen subscriber und Co.
-
+### Starting Subscribers
 ```go
+//! main.go
+
+// TODO: Add go through comments
 subscribers := []worker.Subscriber{
 	subscriber.NewUpdateTreeSubscriber(services.TreeClusterService),
 	subscriber.NewCreateTreeSubscriber(services.TreeClusterService),
@@ -72,4 +79,5 @@ for _, sub := range subscribers {
 ```
 
 ## Further Informations
-Further documentation on the `EventManager` and `Subscriber` can be found here: https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend/internal/worker
+Additional documentation on EventManager and Subscriber can be found at:
+[Green Ecolution Backend Documentation](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend/internal/worker).
