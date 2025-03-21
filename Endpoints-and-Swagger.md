@@ -1,9 +1,13 @@
+> Anmerkung: Mir fehlt komplett ein Absatz dazu, welche Endpoints es bei uns im Backend gibt. Diese müssen ebenfalls nicht komplett ausführlich beschreiben werden, allerdings kurz genannt werden und welche Daten sie ausliefern.
+
 ## 1. What is Swagger?
 Swagger is an open-source framework used to design, document, and test RESTful APIs. It provides an interactive **Swagger UI** that allows developers to explore API endpoints, send test requests, and view responses without using external tools like Postman.
 
 Swagger follows the **OpenAPI Specification (OAS)**, which standardizes API documentation. This makes it easier to share and understand API structures across teams.
 
 for more information please check the following link: https://github.com/swaggo/swag
+
+> Anmerkung: Warum nutzen wir swagger? Wofür brauchen wir das in unserem System? Diese Info fehlt mir. Wir sollten uns auch möglichst knapp halten, da wir nicht die Dokumentation von Swagger nachahmen wollen, sondern nur sagen wollen, warum und wofür wir Swagger nutzen.
 
 ## 2. How Does Swagger Work?
 
@@ -13,8 +17,6 @@ Swagger works by reading special comments in the code (annotations) and generati
 - Authentication methods
 - Possible error responses
 
-
-
 Developers can then use the **Swagger UI** to interact with the API. By selecting an endpoint, they can send test requests and inspect the responses.
 
 The Swagger UI for our system is available at:
@@ -23,6 +25,8 @@ The Swagger UI for our system is available at:
 
 
 ## 3. Defining API Routes in Swagger
+
+> Anmerkung: Ich glaube, das brauchen wir hier nicht zu erklären. Wir sollten einfach nur auf die Dokumentation von Swagger verweisen.
 
 To document an API route in Swagger, we use annotations in our Go code. Here’s an example for the `/info` route:
 
@@ -85,6 +89,8 @@ When Swagger processes this annotation, it generates:
 
 ## 4. Defining Data Models in Swagger
 
+> Anmerkung: Ich glaube, das brauchen wir hier nicht zu erklären. Wir sollten einfach nur auf die Dokumentation von Swagger verweisen.
+
 Swagger automatically understands data structures referenced in API routes. However, we can customize names for better readability.
 
 For example, the `info.AppInfoResponse` struct can be documented as **AppInfo** in Swagger using the `@Name` annotation:
@@ -98,7 +104,6 @@ type AppInfoResponse struct {
 	Server    ServerResponse `json:"server"`
 } // @Name AppInfo
 ```
-
 
 ## 5. Generating Swagger Documentation
 
