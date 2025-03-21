@@ -1,7 +1,5 @@
 ![image](https://github.com/user-attachments/assets/95f8cd16-e2c9-4873-8fce-e82c4c3d4f6a)
 
-## Architecture
-
 The backend provides an endpoint where plugins can dynamically register at runtime. This means that new plugins can be integrated into the system without requiring a restart or manual configuration. To successfully register, a plugin must authenticate using a **Client ID** and **Client Secret**. Once registered, the plugin gains access to backend functionalities and receives the following authentication tokens:
 
 - **Access Token**: Used to access protected resources and has a limited lifespan.
@@ -13,7 +11,7 @@ Additionally, each plugin registration includes:
 - **Provider**: A unique key identifying the plugin (e.g., a slug). The provider allows the system and the plugin to establish a clear ownership structure, ensuring that specific entities are managed by the appropriate plugin.
 - **Additional Information**: Arbitrary JSON data that can store extra metadata about the plugin. This field follows a key-value structure (`map[string]any`), enabling plugins to store various relevant details. For example, a plugin can track which entities it manages versus those stored in the main system, enhancing integration and data consistency.
 
-### Runtime Registration and Heartbeat Mechanism
+## Runtime Registration and Heartbeat Mechanism
 
 Plugins can be dynamically registered at runtime. To ensure that a plugin remains active, the system employs a **heartbeat mechanism**.
 
