@@ -52,6 +52,8 @@ https://csv.example.com
 
 ## Creating a Plugin
 
+> **TODO:** Weiter ausführen
+
 ### Server Implementation
 
 #### Go Package
