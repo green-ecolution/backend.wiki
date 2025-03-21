@@ -1,4 +1,3 @@
-# Requirements
 To run and write backend tests, make sure the following are in place:
 
 - Go environment set up (Go version as defined in the project).
