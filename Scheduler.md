@@ -8,7 +8,7 @@ General scheduler tasks can be triggered in the `/internal/server/http/server.go
 
 There are two ways to pass the logic to the scheduler. The first option is to use the `SchedulerFunc` helper and pass a function directly. The second option is to implement a struct, which can be passed to the scheduler (e.g. in second example).
 
-Example for using the `SchedulerFunc`:
+Example 1: Using `SchedulerFunc`
 
 ```go
 // define scheduled task
@@ -18,7 +18,7 @@ scheduler := worker.NewScheduler(1 * time.Minute, worker.SchedulerFunc(...))
 scheduler.Run(ctx)
 ```
 
-Example for using a struct:
+Example 2: Using struct
 
 ```go
 type Task struct {
