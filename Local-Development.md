@@ -1,42 +1,23 @@
-## TL;DR
+## Preparation
 
-Stelle sicher das die Datenbank gestartet und die Migrationen durchgeführt wurden.
+The following dependencies are required to start the backend:
 
-```bash
-make setup
+- [Golang](https://go.dev/) as the programming language (`>=1.24`)
+- [Make](https://www.gnu.org/software/make/) as a build helper
+- [Docker](https://www.docker.com/) is not strictly required but highly recommended
 
-# start infra components in docker image
-make infra/up  
-
-# Führe Migrationen aus
-make migrate/reset && make migrate/up && make seed/up
-
-make run        # execute binary
-make run/live   # execute air for hot reload
-make run/docker ENV=[dev,stage,prod] # execute over docker (default dev)
-```
-
-## Vorbereitung
-
-Es werden folgende Dependencies benötigt, um das Backend zu starten:
-
-- [Golang](https://go.dev/) als Programmiersprache (`>=1.24`)
-- [Make](https://www.gnu.org/software/make/) als Build Helper
-- [Docker](https://www.docker.com/) nicht zwingend benötigt aber stark empfohlen
-
-Die Installation ist vom verwendetet Betriebssystem abhängig und wird hier nicht weiter beschriebe [(siehe Golang Doku)](https://go.dev/). Die Tools können über `make` wie folgt installiert werden.
+Installation depends on the operating system and is not described here [(see Golang documentation)](https://go.dev/). The required tools can be installed using make as follows:
 
 ```bash
 make setup       # unter linux
 make setup/macos # unter macOS
-make setup/ci    # setup für ci pipeline (enthält keine developer tools)
 ```
 
-`make setup` installiert alle benötigten Tools. Weiter benötigten Abhängigkeiten, welche abhängig vom System sind, werden im nachfolgenden Kapitel beschrieben.
+`make setup` installs all necessary tools. Additional dependencies required by the system are described in the following sections.
 
 ### Linux Setup
 
-Unter Linux müssen noch zusätzlich weitere Dependencies installiert werden
+On Linux, additional dependencies need to be installed.
 
 <details>
   <summary><code><b>yq</b></code></summary>
@@ -47,7 +28,7 @@ wget https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -O 
 ```
 
 > [!NOTE]  
-> Es existieren verschiedene Versionen von `yq`. Es wird diese Version benötigt: https://github.com/mikefarah/yq
+> There are different versions of yq. The required version is: <https://github.com/mikefarah/yq>
 
 </details>
 
@@ -107,14 +88,15 @@ sudo pacman -S sops age
 ```
 
 #### Ubuntu
-Unter https://github.com/getsops/sops/releases sind die Releases von `sops` zu finden. Die in diesem Moment letzte Version ist `v3.9.3` und kann mit folgenden Befehlen geladen werden
+
+The latest sops releases can be found at <https://github.com/getsops/sops/releases>. At the time of writing, the latest version is v3.9.4 and can be installed with:
 
 ```
 # Download the binary
-curl -LO https://github.com/getsops/sops/releases/download/v3.9.3/sops-v3.9.3.linux.amd64
+curl -LO https://github.com/getsops/sops/releases/download/v3.9.4/sops-v3.9.4.linux.amd64
 
 # Move the binary in to your PATH
-mv sops-v3.9.3.linux.amd64 /usr/local/bin/sops
+mv sops-v3.9.4.linux.amd64 /usr/local/bin/sops
 
 # Make the binary executable
 chmod +x /usr/local/bin/sops
@@ -123,52 +105,56 @@ chmod +x /usr/local/bin/sops
 </details>
 
 #### Nix
-nix shell ist verfügbar (`nix develop`) :nerd_face: 
+
+A nix shell is available (nix develop) :nerd_face:
 
 ### macOS Setup
 
-`make setup/macos` installiert mittels `brew` alle weiten benötigten Abhängigkeiten. Stelle sicher, das `brew` aktiv ist. https://brew.sh/
+`make setup/macos` installs all additional dependencies using brew. Ensure that brew is installed and active: <https://brew.sh/>
 
 ### Windows Setup
+
 ... (use WSL)
 
-## Konfiguration
+## Configuration
 
-Die Konfigurationsdateien liegen unter `config/` und sind in diesen Repositorie verschlüsselt. Die Konfigurationen können mit `sops` entschlüsselt werden. Damit die Konfigurationen entschlüsselt werden können, muss der private Key vorhanden sein. Der private Key liegt an einem sicheren Ort (Vaultwarden) und kann von dort heruntergeladen werden. Der Key muss in der Datei `$XDG_CONFIG_HOME/age/keys.txt` hinterlegt werden.
+The configuration files are located under `config/` and are encrypted in this repository. They can be decrypted using `sops`. To decrypt the configurations, the private key must be available. The private key is stored securely (e.g., in Vaultwarden) and can be downloaded from there. It must be placed in the file `$XDG_CONFIG_HOME/age/keys.txt` (see [sops docs](https://getsops.io/docs/) for more informationen).
 
 ```bash
-make config/dec ENV=[dev,stage,prod]   # default dev
+make config/dec ENV=[dev,stage,prod]   # default: dev
 ```
 
 `make` entschlüsselt die Konfigurationen und legt sie unter `config/` ab. Wird die Konfiguration nicht entschlüsselt, wird die Anwendung nicht starten. Wird die Konfiguration angepasst, muss diese wieder verschlüsselt werden, damit sie in das Repository eingecheckt werden kann.
 
-```bash
-make config/all                      # verschlüsselt alle Konfigurationen
-make config/enc ENV=[dev,stage,prod] # default dev
-```
-
-Weitere Informationen zu der Konfiguration sind im Wiki zu finden. (TODO: Link)
-
-## Infrastruktur
-
-Die Anwendung benötigt verschiedene Infrastrukturkomponenten, um zu funktionieren. Die Infrastrukturkomponenten sind in Docker Containern verpackt und können mittels `docker-compose` gestartet werden.
+`make` decrypts the configurations and places them under `config/`. The application will not start if the configuration is not decrypted. If the configuration is modified, it must be re-encrypted before committing it to the repository.
 
 ```bash
-make infra/up   # startet die Infrastruktur
-make infra/down # stoppt die Infrastruktur
+make config/all                      # encrypts all configurations
+make config/enc ENV=[dev,stage,prod] # default: dev
 ```
 
-Die Infrastruktur besteht aus folgenden Komponenten:
+If you don't have access to the private sops key, you will need to create your own configuration. Create a configuration file (e.g. `config/config.dev.yaml`) and fill it with the values mentioned in [[Configuration]].
 
-- `postgres` als Datenbank
-- `pgadmin` als Datenbankverwaltung
-- `valhalla`
-- `ors`
-- `vroom`
+## Infrastructure
 
-### Datenbank
+The application requires various infrastructure components to function. These components are packaged in Docker containers and can be started using `docker-compose
 
-Innerhalb der Infrastrukturkomponenten in Docker Compose wird eine Postgres Datenbank gestartet. Die Datenbank verwendet die Standardkonfigurationen und kann über `pgadmin` verwaltet werden. Die Datenbank wird mit den Migrationsdateien initialisiert.
+```bash
+make infra/up   # starts the infrastructure
+make infra/down # stop the infrastructure
+```
+
+The infrastructure consists of the following components:
+
+- `postgres` (database)
+- `pgadmin` (database management tool)
+- `valhalla` (routing)
+- `ors` (routing)
+- `vroom` (routing optimizing)
+
+### Database
+
+A PostgreSQL database is started as part of the Docker Compose infrastructure. It uses default configurations and can be managed via pgAdmin. The database is initialized with migration files.
 
 ```bash
 make migrate/reset && make migrate/up && make seed/up
@@ -176,13 +162,13 @@ make migrate/reset && make migrate/up && make seed/up
 
 #### pgAdmin
 
-Die Datenbank kann über `pgadmin` verwaltet werden. `pgadmin` ist ein Webinterface für die Verwaltung von Postgres Datenbanken. Das Webinterface ist unter `http://localhost:5050` erreichbar. ~~Die Zugangsdaten sind in der Konfiguration hinterlegt.~~
+The database can be managed via pgAdmin, a web interface for PostgreSQL. It is accessible at <http://localhost:5050>
 
-## Starten
+## Startup
 
 ### 🐳 Docker
 
-Die Anwendung kann auch über Docker gestartet werden. Dazu wird das Docker Image gebaut und gestartet. Dies hat den Vorteil, dass die Anwendung in einer isolierten Umgebung läuft und keine Abhängigkeiten auf dem Hostsystem installiert werden müssen. Somit müssen keine Systemabhängigkeiten wie `proj` oder `geos` installiert werden.
+The application can also be started using Docker. This approach has the advantage that it runs in an isolated environment without requiring dependencies to be installed on the host system. This means that system dependencies like `proj` or `geos` do not need to be installed manually.
 
 ### Vorbereitung
 
@@ -190,9 +176,11 @@ Um die Anwendung über Docker starten zu können, wird neben [Docker](https://ww
 
 Die Anwendung kann auch über Docker gestartet werden. Dazu wird das Docker Image gebaut und gestartet. Dies hat den Vorteil, dass die Anwendung in einer isolierten Umgebung läuft und keine Abhängigkeiten auf dem Hostsystem installiert werden müssen. Somit müssen keine Systemabhängigkeiten wie `proj` oder `geos` installiert werden.
 
-### Ausführung
+To start the application via Docker, the configuration files must be correctly placed. `sops/age` is required along with the organization's private key to decrypt the encrypted configuration files in the repository so that Docker can use them (or use your own configuration file).
 
-Nachdem die Konfigurationsdatei vorhanden ist, kann der Prozess mit folgenden Befehl starten:
+### Execution
+
+Once the configuration files are available, the process can be started with:
 
 ```bash
 make run/docker ENV=[dev,stage,prod] # default dev
@@ -201,6 +189,8 @@ make run/docker ENV=[dev,stage,prod] # default dev
 ### 🚀 Local
 
 Nun kann die Anwendung gestartet werden, wenn alle Konfigurationen wie Datenbank und Zugangsdaten eingerichtet sind. Gestartet wird die Go Anwendung mittels `go run main.go` oder mittels `air`. `air` bietet eine Hot Reload variante für Golang Anwendungen.
+
+Once all configurations such as database and credentials are set up, the application can be launched. The Go application can be run using `go run .` or `air`. air' provides a hot reload mechanism for Golang applications. These commands are also bundled in the make file
 
 ```bash
 make run      # execute binary
