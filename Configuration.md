@@ -1,5 +1,9 @@
 The system's behavior can be customized through a configuration file or environment variables. Below is an overview of the key configuration options and their purpose. An example file can be found [here](https://github.com/green-ecolution/green-ecolution-backend/blob/develop/.docker/config.default.yaml). The enviroment variable are defined with the prefix `GE` an a seperator `_`. So the following value `server.database.username` will be translated into `GE_SERVER_DATABASE_USERNAME`.
 
+## Location of the configuration file
+
+The configuration file must be placed in the `config/` directory. The base name of the configuration file must be `config.<env>.yaml`. The application is loaded based on the`ENV`environment variable. If the`ENV`environment is set to`ENV=local`, the system will look for a configuration file `config/config.local.yaml`. If the `ENV`environment variable isn't set, it defaults to`dev`and looks for the`config/config.dev.yaml` configuration file on startup.
+
 ## Dashboard Settings
 
 | Variable          | Description                      | Example Value               |
