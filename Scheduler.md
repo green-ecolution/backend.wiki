@@ -6,7 +6,7 @@ To implement a new scheduled task, the [generic scheduler](https://github.com/gr
 
 General scheduler tasks can be triggered in the `/internal/server/http/server.go` file.
 
-There are two ways to pass the logic to the scheduler. The first option is to use the `SchedulerFunc` helper and pass a function directly. The second option is to implement a struct, which can be passed to the scheduler (e.g. in second example).
+There are two ways to pass the logic to the scheduler. The first option is to use the `SchedulerFunc` helper and pass a function directly. The second option is to implement a struct, which can be passed to the scheduler.
 
 Example 1: Using `SchedulerFunc`
 
