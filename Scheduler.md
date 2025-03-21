@@ -6,6 +6,10 @@ To implement a new scheduled task, the [generic scheduler](https://github.com/gr
 
 General scheduler tasks can be triggered in the `/internal/server/http/server.go` file.
 
+There are two ways to pass the logic to the scheduler. The first option is to use the `SchedulerFunc` helper and pass a function directly. The second option is to implement a struct, which can be passed to the scheduler (e.g. in second example).
+
+Example for using the `SchedulerFunc`:
+
 ```go
 // define scheduled task
 scheduler := worker.NewScheduler(1 * time.Minute, worker.SchedulerFunc(...))
@@ -14,34 +18,33 @@ scheduler := worker.NewScheduler(1 * time.Minute, worker.SchedulerFunc(...))
 scheduler.Run(ctx)
 ```
 
-> **Anmerkung:** wir haben mehrere Möglichkeiten, den scheduler zu mit Logik zu bedienen, entweder mit dieser Funktion oder mit einem Struct, das könnte man hier vielleicht noch erwähnen
-
-> **Anmerkung:** Es wäre vielleicht gut zu erwähnen, dass die Funktion, welche die Logik enthält und als Parameter übergeben wird, die Signatur `Do(context.Context) error` haben muss.
-
-
-> **Anmerkung:** Es könnte hilfreich sein, klar darauf hinzuweisen, dass man den Scheduler mit dem übergebenen Context den Scheduler beenden kann:
-```go 
- ctx, cancel := context.WithCancel(context.Background())
- go scheduler.Run(ctx)
-
- // Zum Stoppen:
- cancel()
-```
-
-> **Anmerkung:** Cedrik meint folgendes:
-> Variante 2:
+Example for using a struct:
 
 ```go
 type Task struct {
-    // Felder hier
+    // fields here
 }
 
 func (t *Task) Do(ctx context.Context) error {
-    // Logik hier
+    // task logic here
+    return nil
 }
+
+// define scheduled task
 scheduler := worker.NewScheduler(5*time.Minute, &Task{})
+
+// run scheduled task
+go scheduler.Run(ctx)
+```
+
+How to stop the scheduler:
+
+```go 
+ctx, cancel := context.WithCancel(context.Background())
 go scheduler.Run(ctx)
 
+// stop scheduled task
+cancel()
 ```
 
 ## Already implemented scheduler tasks
