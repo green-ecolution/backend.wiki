@@ -44,6 +44,8 @@ This approach improves **maintainability** by keeping database queries separate 
 
 > **Anmerkung:** Vielleicht sollten wird noch erwähnen, warum wir sqlc nutzen und kein ORM
 
+> **Anmerkung:** Ich würde hier auch nicht zu detailiert in die verwendung von sqlc eingehen sondern eher auf die offiziele doku verwiesen
+
 ## Routing Repositories
 
 We use **routing repositories** to plan the best routes for **watering trucks** in our smart tree watering system, **Green Ecolution**.
