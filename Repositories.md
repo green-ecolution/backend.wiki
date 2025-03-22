@@ -57,7 +57,7 @@ By using these services together, Green Ecolution waters trees on time, using th
 
 ## Authentication Repository
 
-The authentication repository manages user authentication, token validation, and access control using [**Keycloak**](https://github.com/green-ecolution/green-ecolution-backend/wiki/OIDC-Provider), an identity and access management system. This repository is responsible for:
+The authentication repository manages user authentication, token validation, and access control using Keycloak, an identity and access management system. This repository is responsible for:
 
 - Validating OAuth2 tokens.
 - Ensuring role-based access control (RBAC).
