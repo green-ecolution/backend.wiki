@@ -90,4 +90,4 @@ The **S3 repository** is responsible for managing object storage operations usin
 
 One example is the storage of route files (GPX files) used for planning the routes of watering vehicles. These files are saved in S3 and can be accessed when needed, for example through a URL.
 
-More details about how we use S3, including how we handle GPX files and create access links, can be found in the S3 chapter.
+More details about how we use S3, including how we handle GPX files and create access links, can be found in the [S3](https://github.com/green-ecolution/green-ecolution-backend/wiki/S3) chapter.
