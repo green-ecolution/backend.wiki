@@ -18,6 +18,8 @@ The backend employs an event-driven messaging system to manage complex dependenc
 | `receive sensor dataas Backend` | When new sensor data is received from an IoT device                            |
 | `update watering plan`          | When a watering plan is modified by a user or automated system                 |
 
+> Anmerkung: Fehlt nicht auch ein bisschen, was danach passiert? Daran kann man ja auch gut ablesen, warum dieses Event-System überhaupt eingesetzt wird. Beispiel: `update watering plan` wird ausgeführt, damit Werte wie `last_watered` gesetzt werden und die TreeCluster + Trees auf `just_watered` gesetzt werden (natürlich hübscher formuliert) 
+
 ## How to create new events?
 
 1. Define a new `EventType`.
