@@ -86,28 +86,8 @@ The authentication repository manages user authentication, token validation, and
 
 ## Object Storage Repository
 
-The **S3 repository** is responsible for managing **object storage operations** using **AWS S3**. It handles file uploads, retrievals, and secure access management. The repository abstracts direct interactions with **S3** and provides a structured API for file handling operations.
+The **S3 repository** is responsible for managing object storage operations using **AWS S3**. It handles file uploads, retrievals, and secure access management. The repository abstracts direct interactions with S3 and provides a structured API for file handling operations.
 
-### Functions of the S3 Repository:
-- Uploading and retrieving files using defined storage buckets.
-- Generating presigned URLs to enable **secure access** to files without exposing direct bucket permissions.
+One example is the storage of route files (GPX files) used for planning the routes of watering vehicles. These files are saved in S3 and can be accessed when needed, for example through a URL.
 
-### Using S3 for GPX Routes in Our System: 
-**GPX (GPS Exchange Format)** is an XML-based file format used for storing and exchanging GPS data. A **GPX file** contains geographic information such as waypoints, routes, and tracks, which can be used by GPS devices or mapping services.
-
-In our system, GPX files are used for route planning of watering vehicles. These files contain the optimal route a vehicle should take to efficiently water specific trees. This information is based on **routing services** such as **Valhalla, VROOM, and ORS**.
-
-To efficiently store and provide GPX routes, our system uses **AWS S3**. The **GPX files** are stored in a dedicated S3 bucket and can be retrieved dynamically when needed.
-
-Once a GPX file is generated, it is made accessible via a **URL** and stored in the **watering plans**. This allows the watering vehicles to directly retrieve and follow their optimal routes.
-
-### Benefits of Using S3 for GPX Files:  
-- Stores a large number of GPX files without performance issues.  
-- Provides file access at any time, independent of server load.  
-- Controls file access via presigned URLs to prevent unauthorized access.  
-
-> **Anmerkung:** das gleiche auch hier: Das sollte vielleicht in das S3 Kapitel
-
-
-
-> **Generelle Anmerkung:** Mich irritieren die ganzen fett geschriebenen Teile im Satz, da werden Teile fett geschrieben, die keine große bedeutung haben, ich bin dafür diese zu entfernen und nur mit bedacht zu verwenden, also bei Wörtern, bei denen es wirklich sinn macht, diese zu betonen
+More details about how we use S3, including how we handle GPX files and create access links, can be found in the S3 chapter.
