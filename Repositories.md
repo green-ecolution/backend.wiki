@@ -44,45 +44,24 @@ We use routing repositories to plan the best routes for watering trucks in our s
 Routing repositories help find the fastest routes, calculate distances, and optimize trips.  
 We use **external routing services** to do this. These services are made to solve difficult routing problems quickly and well. By using them, we don’t need to build everything ourselves. This saves us time and lets us focus on the main parts of our system. We also get better results because these services are already tested and reliable.
 
-Our system uses three external routing services to do the work:
+Our system uses three external services to plan good routes for watering trucks:
 
-### OpenRouteService (ORS) 
- - ORS plans routes based on different transport types, such as cars, bikes, or walking. It also considers road restrictions, ensuring that watering trucks follow suitable routes.
+- **[OpenRouteService (ORS):](https://github.com/green-ecolution/green-ecolution-backend/wiki/Vroom)** Finds safe roads for trucks and avoids places like low bridges or blocked streets.
+- **[Valhalla:](https://github.com/green-ecolution/green-ecolution-backend/wiki/Valhalla)** Changes the route if there is traffic or a road is closed. It also checks how far a truck can go in a set time.
+- **[VROOM:](https://github.com/green-ecolution/green-ecolution-backend/wiki/Open-Routes-Service)** Makes sure all trucks take the best route to water all trees. It gives each truck the closest task.
 
- - Example: avoiding low bridges and restricted roads when planning watering routes.
-
-### Valhalla  
-  - Valhalla dynamically adjusts routes based on live traffic conditions. If a road is blocked or congested, the system finds a better route in real-time. It can also estimate how far a truck can travel within a set time.
-
- - Example: checking which trees can be reached within 15 minutes, helping to plan efficient watering schedules.
-
-### VROOM  
- - VROOM optimizes multi-vehicle and multi-stop routes, ensuring that watering trucks cover all assigned trees with minimal travel distance. It assigns jobs to the nearest available vehicle, reducing fuel consumption and time.
- 
- - Example: assigning watering tasks to the closest truck, making operations faster and more efficient.
+By using these services together, Green Ecolution waters trees on time, using the best routes, and saves time and fuel.
 
 
-By combining these routing services, **Green Ecolution** ensures that trees receive water at the right time, using the best routes, and with minimal waste of resources.  
 
-> **Anmerkung**: Hier wúrde ich nicht weiter auf die einzelnen tatsächlichen implementierungen eingehen, das kann in den jeweiligen Kapitel die wir dazu haben passieren, aber das ist schon mal etwas an text, was einfach in die Kapitel verschoben werden kann :+1: 
 
 ## Authentication Repository
 
-The authentication repository manages user authentication, token validation, and access control using **Keycloak**, an identity and access management system. This repository is responsible for:
+The authentication repository manages user authentication, token validation, and access control using [**Keycloak**](https://github.com/green-ecolution/green-ecolution-backend/wiki/OIDC-Provider), an identity and access management system. This repository is responsible for:
 
 - Validating OAuth2 tokens.
 - Ensuring role-based access control (RBAC).
 - Handling user session management.
-
-### Authentication Process
-
-1. **User Login:**  
-   - The authentication repository interacts with Keycloak to verify the provided credentials.
-   - If successful, Keycloak issues an access token.
-
-2. **Token Validation:**  
-   - Before granting access to protected resources, the repository verifies the access token.
-   - Ensures the user has the correct permissions based on assigned roles.
 
 ## Object Storage Repository
 
