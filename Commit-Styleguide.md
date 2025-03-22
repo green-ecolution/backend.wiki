@@ -1,6 +1,6 @@
 This project follows a clear set of commit and branching conventions to ensure a clean and understandable Git history. The following sections explain how to structure your commits according to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification and outline how we apply the [Gitflow workflow](https://www.gitkraken.com/learn/git/git-flow) in our development process.
 
-> Anmerkung: How to write a commit und Bereich Conventional Commits sollten als ein Bereich zusammengefasst werden, da sie beides das gleiche Vorgehen beschreiben.
+> Anmerkung: How to write a commit und Bereich Conventional Commits sollten als ein Bereich zusammengefasst werden, da sie beides das gleiche Vorgehen beschreiben. Dies auch so kurz wie möglich halten, da Conventional Commits als Anmerkungen reichen.
 
 ## How to write a commit
 Each commit message should be:
