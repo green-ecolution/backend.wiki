@@ -29,22 +29,13 @@ For more details on specific repository implementations, refer to the [Go Docume
 
 ## Database Repositories
 
-Our system uses `sqlc` to manage SQL queries and automatically generate Go code, simplifying database interactions and ensuring type safety. The database repositories are located in `internal/storage/postgres/`, with separate repository packages representing different database entities such as **Tree, TreeCluster, Vehicle, Region,** and **Sensor**.
+The database repositories are located in `internal/storage/postgres/`, with separate repository packages representing different database entities such as **Tree**, **TreeCluster**, **Vehicle**, **Region**, and **Sensor**. Our system uses `sqlc` to manage SQL queries and automatically generate Go code, simplifying database interactions and ensuring type safety.
 
-Rather than writing SQL queries directly in Go code, queries are stored in `.sql` files within the `queries` directory. This separation keeps database logic organized and manageable. For example, the `trees.sql` file contains queries for interacting with the **Tree** entity, such as:
+Instead of writing SQL queries directly in Go code, the queries are stored in `.sql` files within the `queries` directory. This separation keeps the database logic organized and manageable. From these queries, `sqlc` generates corresponding Go functions. These generated functions are then used in our repository packages to interact with the database.
 
-```sql
--- name: GetTreeByID :one
-SELECT * FROM trees WHERE id = $1;
-```
+We chose `sqlc` instead of using an ORM because it gives us more control over SQL and avoids the complexity that ORMs can introduce.
 
-This query includes a `-- name:` tag, which `sqlc` uses to generate a corresponding Go function. `sqlc` reads SQL files and creates type-safe Go functions, reducing the need for manual SQL writing and preventing common query-related errors. 
-
-This approach improves **maintainability** by keeping database queries separate from business logic.
-
-> **Anmerkung:** Vielleicht sollten wird noch erwähnen, warum wir sqlc nutzen und kein ORM
-
-> **Anmerkung:** Ich würde hier auch nicht zu detailiert in die verwendung von sqlc eingehen sondern eher auf die offiziele doku verwiesen
+For more details on how to use `sqlc`, see the [official documentation](https://docs.sqlc.dev/en/latest/).
 
 ## Routing Repositories
 
