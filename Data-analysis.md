@@ -63,4 +63,6 @@ if err != nil {
 s.publishNewSensorDataEvent(ctx, sensorData)
 ```
 
-This process ensures that sensor data is accurately stored, updated when necessary, and made available for analysis and real-time decision-making. The code examples shown above are part of the [internal/service/domain/sensor/mqtt.go](https://github.com/green-ecolution/green-ecolution-backend/blob/develop/internal/service/domain/sensor/mqtt.go) file.
+This process ensures that sensor data is accurately stored, updated when necessary, and made available for analysis and real-time decision-making.
+
+For a complete overview of the implementation logic, you can explore the [internal/service/domain/sensor/mqtt.go](https://github.com/green-ecolution/green-ecolution-backend/blob/develop/internal/service/domain/sensor/mqtt.go) file.
