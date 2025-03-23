@@ -1,3 +1,7 @@
+>**Anmerkung**: Ich habe es so verstanden, dass die Wiki-Seiten ein bisschen unabhängig voneinander sein sollen. Deshalb fehlt hier auf jeden Fall eine Einleitung für die Leser:innen, um das Thema besser einzuordnen.
+
+>**Anmerkung**: wo soll ich das gnaze genau umsetzten ? 
+
 1. Reset the test DB before each test:
 ```
 suite.ResetDB(t)
