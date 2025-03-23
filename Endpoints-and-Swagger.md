@@ -13,7 +13,9 @@ For more details, visit: https://github.com/swaggo/swag
 In our system, Swagger is integrated using the [Swaggo](https://github.com/swaggo/swag) tool, which parses specially formatted comments in our Go code to generate an OpenAPI definition.
 
 The Swagger UI is accessible at:
-https://<domain>/api/v1/swaggerExample: https://app.dev.green-ecolution.de/api/v1/swagger
+https://<domain>/api/v1/swagger
+
+Example: https://app.dev.green-ecolution.de/api/v1/swagger
 
 All configuration is automatically generated during build time, so the documentation always reflects the current state of the code.
 
@@ -37,16 +39,6 @@ To keep this documentation focused, we won’t go into detail here. For a comple
 [Swaggo: Declarative Comments Format](https://github.com/swaggo/swag#declarative-comments-format)
 
 If needed, examples of annotation usage can be found in the codebase (e.g., [GetAppInfo() route](https://github.com/green-ecolution/green-ecolution-backend/blob/develop/internal/server/http/handler/v1/info/handler.go)).
-
-## 5. Generating Swagger Documentation
-
-Our project uses [swaggo/swag](https://github.com/swaggo/swag) to generate Swagger documentation. To update the Swagger UI after modifying API annotations, run:
-
-```sh
-swag init
-```
-
-This command scans the code for annotations and regenerates the Swagger JSON definition, ensuring that the API documentation is always up to date.
 
 ## 6. Swagger Authentication with Keycloak
 Our system secures API access using **Keycloak**, an identity and access management solution. When accessing protected API endpoints in Swagger, users must first authenticate via **OAuth2 (accessCode flow)**.
