@@ -1,10 +1,10 @@
+> Anmerkung: Vielleicht noch irgendwie eine Hintergrund-Info, wofür Plugins verwendet werden und warum bestimmter Code als Plugin ausgelagert werden sollte?
+
 ![image](https://github.com/user-attachments/assets/95f8cd16-e2c9-4873-8fce-e82c4c3d4f6a)
 
-The backend provides an endpoint where plugins can dynamically register at runtime. This means that new plugins can be integrated into the system without requiring a restart or manual configuration. To successfully register, a plugin must authenticate using a **Client ID** and **Client Secret**. Once registered, the plugin gains access to backend functionalities and receives the following authentication tokens:
+The backend provides an endpoint where plugins can dynamically register at runtime. This means that new plugins can be integrated into the system without requiring a restart or manual configuration. To successfully register a plugin, it must authenticate itself with a **Client ID** and a **Client Secret**. Once registered, the plugin gains access to backend functionalities and receives the following authentication tokens:
 
-- **Access Token**: Used to access protected resources and has a limited lifespan.
-
-With this access token, the plugin can send requests to the backend via the API interface. This allows the plugin to interact with backend services, retrieve necessary data, and perform authorized operations within the system. The token must be included in the request headers to authenticate each API call.
+- **Access Token**: Used to access protected resources and has a limited lifespan. With this access token, the plugin can send requests to the backend via the API interface. This allows the plugin to interact with backend services, retrieve necessary data, and perform authorized operations within the system. The token must be included in the request headers to authenticate each API call.
 
 Additionally, each plugin registration includes:
 
@@ -78,13 +78,15 @@ For full documentation, including code examples and API descriptions, visit:
 
 ## Frontend Plugin (React)
 
+> Anmerkung: Sollte das nicht eher ins Frontend-Wiki und hier ein Verweis?
+
 Dependencies:
 - `"@green-ecolution/plugin-interface": "^0.0.1"`
 
 Dev Dependencies:
-- `"@module-federation/vite": "^1.1.9"
+- `"@module-federation/vite": "^1.1.9"`
 
-The React version must match the main frontend version (currently "react": "^18.3.1" and "react-dom": "^18.3.1").
+The React version must match the main frontend version (currently `"react": "^18.3.1"` and `"react-dom": "^18.3.1"`).
 
 ### Example Vite Configuration
 
@@ -98,10 +100,10 @@ export default defineConfig({
   plugins: [
     react(),
     federation({
-      name: "csv-import",          // hier slug als name verwenden
-      filename: "plugin.js",       // hier immer plugin.js
+      name: "csv-import",          // use slug as name here
+      filename: "plugin.js",       // use always plugin.js
       exposes: {
-        "./app": "./src/App.tsx",  // hier ./app
+        "./app": "./src/App.tsx",  // use ./app
       },
       shared: ["react", "react-dom", "@green-ecolution/plugin-interface"],
     }),
