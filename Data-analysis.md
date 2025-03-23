@@ -1,3 +1,5 @@
+> Anmerkung: Text ist super. Vielleicht bei den Code-Beispielen noch sagen, in welcher Datei du dich befindest? Manche Docs machen das als Kommentar oben im Code-Beispiel. Ansonsten ist man als Leser:in etwas verloren, wo man die Stellen im Code wiederfinden kann.
+
 Once our backend successfully decodes and validates the incoming `MQTT payload` from `The Things Stack Cloud (TTN)`, the structured sensor data is reliably stored and managed within our internal system for analysis and evaluation. This data later enables us to determine the watering status of individual trees and tree clusters.
 
 The validated sensor data is first saved into the database. Each sensor has a record in the `sensors` table. If the sensor does not already exist, we create a new record and save it in the database:
