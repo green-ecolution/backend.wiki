@@ -2,7 +2,7 @@
 
 > **Anmerkung:** Vielleicht kurz erwähnen, wo man die genaue Go-Version findet (z. B. in der go.mod),
 
-> **Anmerkung:** Wäre gut, wenn du erwähnst, in welchen Layern wir typischerweise Tests schreiben: Service Layer → Logik testen , Server/Handler Layer → HTTP-Endpunkte testen, Repository Layer → DB-Zugriffe testen
+
 
 > **Anmerkung:**  backend läuft in einem Container?
 
