@@ -33,7 +33,7 @@ Our backend does not rely on a specific OIDC provider. Instead, it is designed t
 
 This generic setup gives us the flexibility to switch to a different OIDC provider in the future with minimal changes, as long as the new provider complies with the OIDC specification.
 
-That said, in our current implementation we use **Keycloak** as the OIDC provider, and we integrate it in our backend using the Go client library **gocloak**, which provides a convenient way to communicate with the Keycloak REST API.
+That said, in our current implementation we use [**Keycloak**](https://www.keycloak.org/) as the OIDC provider, and we integrate it in our backend using the Go client library [**gocloak**](https://github.com/Nerzal/gocloak?tab=readme-ov-file), which provides a convenient way to communicate with the Keycloak REST API.
 
 
 ### Authentication Flow: Authorization Code
@@ -48,13 +48,6 @@ The flow works like this:
 This keeps credentials secure, as the app never sees the user's password.
 
 For the full technical description, refer to: [Section 4.1 Authorization Code Grant](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1)
-
-Before the login can happen, our backend needs to build a proper authorization request. This includes parameters like the client ID, redirect URL, response type (code), and a state value to prevent CSRF attacks.
-
-The user is then redirected to the authorization endpoint with this information.
-
-Technical details for this step can be found here: [Section 4.1.1 Authorization Request](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.1)
-
 
 
 > **Anmerkung** Kon beschreibt weiter Keycloak webseite (attribute, rollen) ...
