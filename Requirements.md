@@ -6,9 +6,7 @@
 
 > **Anmerkung:**  backend läuft in einem Container?
 
-> **Anmerkung:** _Some test helpers (like ResetDB or InsertSeed) require the database to be reachable and in a clean state._ ==> ich glaube nur die Repo tests benötigen Zugriff auf Database
-
-
+> **Anmerkung:** _Some test helpers (like ResetDB or InsertSeed) require the database to be reachable and in a clean state._ ==> bzw. nur die Repo tests benötigen Zugriff auf Database
 
 
 To run and write backend tests, make sure the following are in place:
