@@ -1,6 +1,10 @@
 >**Anmerkung**: Ich habe es so verstanden, dass die Wiki-Seiten ein bisschen unabhängig voneinander sein sollen. Deshalb fehlt hier auf jeden Fall eine Einleitung für die Leser:innen, um das Thema besser einzuordnen.
 
->**Anmerkung**: wo soll ich das gnaze genau umsetzten ? 
+>**Anmerkung:** Wo genau soll ich das im Backend umsetzen? Bitte etwas konkreter angeben, auf welchen Teil oder Layers sich das bezieht.
+
+>**Anmerkung:** Am besten nimmst du ein konkretes Beispiel aus dem Backend und zeigst daran, wie wir genau testen – also welche Struktur, welche Hilfsmethoden, und was typisch für unsere Testfälle ist.
+
+ 
 
 1. Reset the test DB before each test:
 ```
