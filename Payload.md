@@ -23,7 +23,7 @@ Once **The Things Stack Cloud** has decoded the raw LoRaWAN data, it produces a 
 }
 ```
 
-In our backend, we subscribe to TTN’s MQTT topic to receive this JSON. Once received, we process it with a function that extracts and converts the data into a structured format that aligns with our backend domain model. The extracted data is mapped into the `MqttPayload` struct, which standardizes sensor values and allows for further processing within our system.
+In our backend, we [subscribe to TTN’s MQTT topic](https://github.com/green-ecolution/green-ecolution-backend/wiki/MQTT) to receive this JSON. Once received, we process it with a function that extracts and converts the data into a structured format that aligns with our backend domain model. The extracted data is mapped into the [`MqttPayload`](https://github.com/green-ecolution/green-ecolution-backend/blob/develop/internal/entities/mqtt.go) struct, which standardizes sensor values and allows for further processing within our system.
 
 ```go
 type Watermark struct {
@@ -43,7 +43,7 @@ type MqttPayload struct {
 }
 ```
 
-To handle incoming messages, the system runs the `convertToMqttPayloadResponse(msg MQTT.Message) (*sensor.MqttPayloadResponse, error)` function, which converts the raw MQTT payload into the `MqttPayload` struct before passing it for further processing:
+To handle incoming messages, the system runs the [`convertToMqttPayloadResponse`](https://github.com/green-ecolution/green-ecolution-backend/blob/4a70e4d7b26984d751d75008ded08571ce70b606/internal/server/mqtt/mqtt.go#L95C16-L95C44) function, which converts the raw MQTT payload into the `MqttPayload` struct before passing it for further processing:
 
 ```go
 	payload := &sensor.MqttPayloadResponse{
