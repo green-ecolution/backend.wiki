@@ -11,10 +11,12 @@ Imagine a temperature sensor publishing to a topic called `home/livingroom/tempe
 
 ### How We Use MQTT
 
-Our backend acts as an MQTT client, subscribing to the topic where TTN publishes sensor data. Below is an example of how we connect to the MQTT broker, set credentials, and listen for messages:
+Our backend acts as an MQTT client, subscribing to the topic where TTN publishes sensor data. Below is an [example](https://github.com/green-ecolution/green-ecolution-backend/blob/develop/internal/server/mqtt/mqtt.go) of how we connect to the MQTT broker, set credentials, and listen for messages:
 
 ```go
 func (m *Mqtt) RunSubscriber(ctx context.Context) {
+   
+    // Set MQTT client options including broker address and credentials
     opts := MQTT.NewClientOptions()
     opts.AddBroker(m.cfg.MQTT.Broker)
     opts.SetClientID(m.cfg.MQTT.ClientID)
@@ -28,12 +30,15 @@ func (m *Mqtt) RunSubscriber(ctx context.Context) {
         slog.Error("lost connection to mqtt broker", "error", err)
     }
 
+    // Create MQTT client with the configured options
     client := MQTT.NewClient(opts)
+    // Attempt to connect to the broker
     if token := client.Connect(); token.Wait() && token.Error() != nil {
         slog.Error("error connecting to mqtt broker", "error", token.Error())
         return
     }
 
+    // Subscribe to the configured topic and handle messages with m.handleMqttMessage
     token := client.Subscribe(m.cfg.MQTT.Topic, 1, m.handleMqttMessage)
     go func(token MQTT.Token) {
         _ = token.Wait()
@@ -50,13 +55,17 @@ Once subscribed, our system processes incoming messages to extract and store sen
 
 ```go
 func (m *Mqtt) handleMqttMessage(_ MQTT.Client, msg MQTT.Message) {
-    sensorData, err := m.convertToMqttPayloadResponse(msg)
+   
+   // Convert the raw MQTT message to a structured sensor payload 
+   sensorData, err := m.convertToMqttPayloadResponse(msg)
     if err != nil {
         slog.Error("error converting mqtt payload", "error", err)
         return
     }
 
+    // Map the response to the domain model
     domainPayload := m.mapper.FromResponse(sensorData)
+    // Forward the data to the SensorService for further processing
     _, err = m.svc.SensorService.HandleMessage(context.Background(), domainPayload)
     if err != nil {
         slog.Error("error handling sensor message", "error", err)
