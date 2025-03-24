@@ -18,24 +18,16 @@ To run and write backend tests, make sure the following are in place:
 - DB is reset and seeded using helpers:
   - `suite.ResetDB()`
   - `suite.InsertSeed(...)`
-- Covers full DB interactions: inserts, queries, transactions
 
 ## Service Layer
 
 - **No Docker required**
 - Tests use **mocked repositories** (via `/storage/_mock`)
-- Focuses on **business logic** and internal function behavior
-- Fast and isolated Unit Tests
-- Useful for testing error propagation and branching logic
+- Mocks are defined using a mocking library
 
 ## Server Layer
 
 - **No Docker required**
-- Tests cover:
-  - Middleware behavior
-  - HTTP routing and handlers
-  - Query param parsing
-  - Validation logic
-  - Response status codes and body
+- If your handlers call services, you can use mocks to isolate handler logic.
 - You **should use [Fiber](https://docs.gofiber.io/api/fiber)** for consistency and clarity:  
   ```app := fiber.New()```
