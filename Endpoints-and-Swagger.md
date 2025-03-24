@@ -21,7 +21,7 @@ All configuration is automatically generated during build time, so the documenta
 
 
 ### 3.  Overview of Available Endpoints
-Our backend provides multiple REST endpoints grouped by functionality. Below is a short overview of the most relevant ones:
+Our backend provides multiple REST endpoints grouped by functionality. Below is a short overview:
 
 * **/info** – Returns metadata about the app and server
 * **/cluster** – Manages tree clusters, their data and related operations 
