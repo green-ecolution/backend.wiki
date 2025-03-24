@@ -37,5 +37,5 @@ To run and write backend tests, make sure the following are in place:
   - Query param parsing
   - Validation logic
   - Response status codes and body
-- You **should use [Fiber's test utilities](https://docs.gofiber.io/api/fiber)** for consistency and clarity:  
+- You **should use [Fiber](https://docs.gofiber.io/api/fiber)** for consistency and clarity:  
   ```app := fiber.New()```
