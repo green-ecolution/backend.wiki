@@ -1,7 +1,6 @@
 ## Introduction
-In this project, we follow the principles of Clean Architecture, which separates concerns into well-defined layers.
-This modular design makes our system easier to maintain, extend, and test.
-Well-written tests are essential to ensure stability when introducing new features or refactoring code, detect bugs early and ensure that each layer behaves correctly on its own and as part of the full system.
+Well-written tests are essential to ensure stability when introducing new features or refactoring code, detect bugs early and ensure that each layer behaves correctly on its own and as part of the full system.  
+Before writing or running tests, it’s important to understand the technical setup behind each layer. This section explains what tools, dependencies and conventions are required depending on where the code lives.
 
 ## General
 To run and write backend tests, make sure the following are in place:
