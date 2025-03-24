@@ -30,6 +30,8 @@ Our backend provides multiple REST endpoints grouped by functionality. Below is 
 * **/user** – Public and authenticated user-related operations (e.g. login)
 * **/region** – Manages region-related operations 
 * **/vehicle** – Manages vehicle-related operations
+* **/watering-plan** – Manages watering plans, their dat and related operations
+* **/evaluation** – Combines data from other repositories to return statistics of the data
 * **/plugin** – Endpoint for managing plugins (with auth middleware)
 
 These [endpoints](https://github.com/green-ecolution/green-ecolution-backend/blob/develop/internal/server/http/router.go) and others can be explored interactively through the Swagger UI.
