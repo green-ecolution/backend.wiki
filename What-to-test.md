@@ -1,18 +1,23 @@
-> **Anmerkung:** Wäre gut, wenn du erwähnst, in welchen Layern wir typischerweise Tests schreiben: Service Layer → Logik testen , Server/Handler Layer → HTTP-Endpunkte testen, Repository Layer → DB-Zugriffe testen
+## Introduction
+Each layer has different responsibilities and therefore different things to test.
+This section gives you an overview of what kind of logic, behavior, and edge cases should be covered in Storage, Service, and Server tests.
 
-> **Anmerkung:** Es sieht so aus, als würdest du dich nur auf die Repository-Tests konzentrieren. Was ist mit der Server-Schicht und der Service-Schicht?
-Dort braucht man meistens keinen direkten Kontakt zur Datenbank, sondern wir arbeiten mit Demo-Testdaten oder Mocking/Stubbing.
+## Storage Layer
+- Database operations (CRUD)
+- Data relationships and foreign keys (e.g. Tree ↔ TreeCluster)
+- Transactions and rollback behavior
+- Handling of constraint violations
+- Behavior when context is canceled
 
+## Service Layer
+- Core business logic
+- Correct use of repository interfaces
+- Aggregation and calculation logic
+- Behavior on repository errors (error handling/fail paths)
 
-In general, we aim to cover both positive (happy path) and negative (error cases) scenarios.
-
-Key areas to test:
-- Repository methods: CRUD operations for entities like TreeCluster, including:
-     - creation with different sets of data (minimal vs full)
-     - error handling (invalid inputs, canceled context, internal errors)
-     - data relationships (e.g. linking trees to clusters)
-- Database behavior:
-     - Correct seeding
-     - Transaction rollback
-- Business logic: if there's any logic in the repository methods, that should be tested.
-- Edge cases: e.g. missing required fields, context cancellation, invalid foreign keys.
+## Server Layer
+- HTTP routing and endpoint behavior
+- Request validation (e.g. query params, body data)
+- Response formats and status codes
+- Middleware behavior (e.g. pagination)
+- Reactions to invalid or missing input
