@@ -11,7 +11,7 @@ Imagine a temperature sensor publishing to a topic called `home/livingroom/tempe
 
 ### How We Use MQTT
 
-Our backend acts as an MQTT client, subscribing to the topic where TTN publishes sensor data. Below is an [example](https://github.com/green-ecolution/green-ecolution-backend/blob/develop/internal/server/mqtt/mqtt.go) of how we connect to the MQTT broker, set credentials, and listen for messages:
+Our backend acts as an MQTT client, subscribing to the topic where TTN publishes sensor data. Below is an example of how we [connect to the MQTT broker](https://github.com/green-ecolution/green-ecolution-backend/blob/develop/internal/server/mqtt/mqtt.go), set credentials, and listen for messages:
 
 ```go
 func (m *Mqtt) RunSubscriber(ctx context.Context) {
