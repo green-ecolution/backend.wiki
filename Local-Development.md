@@ -117,14 +117,15 @@ A nix shell is available (nix develop) :nerd_face:
 `make setup/macos` installs all additional dependencies using brew. Ensure that brew is installed and active: <https://brew.sh/>
 
 ### Windows Setup
-
-... (use WSL)
+The Windows-only development environment is not supported by us and is not described here. Use WSL and skip to the Linux setup chapter. Or go your own way and find all the necessary dependencies for Windows and run them that way (but don't blame us).
 
 ## Configuration
 
 The configuration files are located under `config/` and are encrypted in this repository. They can be decrypted using `sops`. To decrypt the configurations, the private key must be available. The private key is stored securely (e.g., in Vaultwarden) and can be downloaded from there. It must be placed in the file `$XDG_CONFIG_HOME/age/keys.txt` (see [sops docs](https://getsops.io/docs/) for more informationen).
 
 > Anmerkung: Gibt es einen Command für sops, den du beschreiben/verlinken kannst oder ne Doku verlinkten wie man sops nutzen kann? Ansonsten weiß man nicht so (aka. ich wüsste sonst nicht) was ich machen soll.
+
+> Verstehe die Anmerkung nicht so ganz, im Absatz habe ich auf die sops doku verwiesen, oder man ist schlau genug und schaut in der Makefile nach welcher befehl ausgeführt wird
 
 ```bash
 make config/dec ENV=[dev,stage,prod]   # default: dev
