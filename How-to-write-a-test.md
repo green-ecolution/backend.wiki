@@ -41,6 +41,14 @@ t.Run("should create tree cluster with name", func(t *testing.T) {
 ```
 
 ## Service Layer
+[This test](https://github.com/green-ecolution/green-ecolution-backend/blob/4a70e4d7b26984d751d75008ded08571ce70b606/internal/service/domain/evaluation/evaluation_test.go#L72) checks what happens when there's a problem getting the number of tree clusters. It sets up fake (mock) data sources and makes the cluster repository return an error on purpose. Then it runs the GetEvaluation function and makes sure:
+
+* An error is returned.
+* All numbers in the result (like sensor count, tree count, etc.) are zero.
+* Lists like vehicles and regions are empty.
+
+This makes sure the system handles errors properly and doesn’t return random or incorrect data.
+
 ```go
 t.Run("should return error when getting cluster count fails", func(t *testing.T) {
    wateringPlanRepo := storageMock.NewMockWateringPlanRepository(t)
@@ -67,6 +75,15 @@ t.Run("should return error when getting cluster count fails", func(t *testing.T)
 ```
 
 ## Server Layer
+>**Anmerkung:** ich kann diesen Test in unserem System nicht finden. Bitte erstelle einen Verweis darauf – genau wie bei den anderen. 
+
+[This test](#) checks that the health check endpoint works correctly. It sets up a simple app with a health check route, sends a GET request to /health, and makes sure:
+
+* There’s no error in the request.
+* The response status code is 200 OK.
+
+This confirms the app is running and healthy.
+
 ```go
 t.Run("should return status 200 for health check", func(t *testing.T) {
    app := fiber.New()
