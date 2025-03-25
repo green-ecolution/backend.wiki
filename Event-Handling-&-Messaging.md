@@ -3,7 +3,8 @@ The backend employs an event-driven messaging system to manage complex dependenc
 ## Overview: Events and Subscribers
 
 - **Events** represent significant actions or state changes within the system.
-- **Subscribers** listen for specific events and execute predefined logic in response.
+- **Subscribers** listen for specific events and execute predefined handler logic in response.
+- **Handler** a function that will handle the corresponding event. A handler called by the subscriber.
 - **Event Dispatching** allows the system to propagate changes without tightly coupling components.
   This setup facilitates extensibility, enabling new features to be added without modifying existing logic extensively.
 
@@ -17,6 +18,8 @@ The backend employs an event-driven messaging system to manage complex dependenc
 | `update tree cluster`           | When a tree cluster's data is modified by a user or automated system           |
 | `receive sensor dataas Backend` | When new sensor data is received from an IoT device                            |
 | `update watering plan`          | When a watering plan is modified by a user or automated system                 |
+
+## List of all handlers
 
 > Anmerkung: Fehlt nicht auch ein bisschen, was danach passiert? Daran kann man ja auch gut ablesen, warum dieses Event-System überhaupt eingesetzt wird. Beispiel: `update watering plan` wird ausgeführt, damit Werte wie `last_watered` gesetzt werden und die TreeCluster + Trees auf `just_watered` gesetzt werden (natürlich hübscher formuliert) 
 
