@@ -35,6 +35,7 @@
 1. [[Endpoints and Swagger]]
 
 ## Routing Logic
+1. [[Routing Logic]]
 1. [[Vroom]]
 1. [[Valhalla]]
 1. [[Open Routes Service]]
