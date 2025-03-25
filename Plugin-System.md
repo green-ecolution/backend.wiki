@@ -1,4 +1,7 @@
-> Anmerkung: Vielleicht noch irgendwie eine Hintergrund-Info, wofür Plugins verwendet werden und warum bestimmter Code als Plugin ausgelagert werden sollte?
+## Why a Plugin System?
+The way trees are managed and represented can vary significantly between different municipalities. Each municipality has its own requirements, data structures, and business rules, which may differ greatly from those of others. For example, Municipality A might store detailed information on tree species, soil composition, and maintenance history, whereas Municipality B may primarily focus on location data and permit processes.
+
+To accommodate this diversity while maintaining a unified system foundation, we have introduced a flexible plugin system. This allows each municipality to tailor the software to its specific needs by developing custom extensions without modifying the core functionality. For instance, Municipality A can create a plugin that aligns perfectly with its data structure and administrative practices, while Municipality B can implement a completely different, yet equally seamless, integration. This modularity ensures that the system remains adaptable and future-proof while providing a robust and scalable foundation.
 
 ![image](https://github.com/user-attachments/assets/95f8cd16-e2c9-4873-8fce-e82c4c3d4f6a)
 
