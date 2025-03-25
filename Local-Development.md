@@ -110,7 +110,10 @@ chmod +x /usr/local/bin/sops
 
 #### Nix
 
-A nix shell is available (nix develop) :nerd_face:
+A nix shell via flake is available :nerd_face:
+```bash
+nix develop
+```
 
 ### macOS Setup
 
