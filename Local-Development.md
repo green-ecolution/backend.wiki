@@ -14,6 +14,7 @@ make setup/macos # for macOS
 ```
 
 > Anmerkung: was ist mit Windoof? 
+
 > Wird nicht unterstützt! sonst müssen wir die gesamte make file anders aufbauen
 
 `make setup` installs all necessary tools. Additional dependencies required by the system are described in the following sections.
