@@ -10,18 +10,27 @@ The backend employs an event-driven messaging system to manage complex dependenc
 
 ## List of all events
 
-| Name                            | Triggered When                                                                 |
-| ------------------------------- | ------------------------------------------------------------------------------ |
-| `update tree`                   | When a tree's data is modified by a user or automated system                   |
-| `create tree`                   | When a new tree is added to the database manually or via an import             |
-| `delete tree`                   | When a tree is deleted due to removal, errors, or other administrative actions |
-| `update tree cluster`           | When a tree cluster's data is modified by a user or automated system           |
-| `receive sensor dataas Backend` | When new sensor data is received from an IoT device                            |
-| `update watering plan`          | When a watering plan is modified by a user or automated system                 |
+| Name                   | Triggered When                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| `update tree`          | When a tree's data is modified by a user or automated system                   |
+| `create tree`          | When a new tree is added to the database manually or via an import             |
+| `delete tree`          | When a tree is deleted due to removal, errors, or other administrative actions |
+| `update tree cluster`  | When a tree cluster's data is modified by a user or automated system           |
+| `receive sensor data`  | When new sensor data is received from an IoT device                            |
+| `update watering plan` | When a watering plan is modified by a user or automated system                 |
 
 ## List of all handlers
 
-> Anmerkung: Fehlt nicht auch ein bisschen, was danach passiert? Daran kann man ja auch gut ablesen, warum dieses Event-System überhaupt eingesetzt wird. Beispiel: `update watering plan` wird ausgeführt, damit Werte wie `last_watered` gesetzt werden und die TreeCluster + Trees auf `just_watered` gesetzt werden (natürlich hübscher formuliert) 
+A handler defines the logic to be executed when an event is captured by a subscriber. In this chapter there will be a list of events and the corresponding handler function. To minimise duplication of documentation, it will refer to the go pkg doc of that function. This document will explain what the function does.
+
+| Name                   | Pruporse                                                                                                                                                                                                                                                                                                                                                                                     | Go Doc                                                                                                                                                  |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `update tree`          | If the tree's sensor was previously linked to a different tree, the old cluster's watering status is updated. If the tree has moved to a different cluster, both the old and new clusters are updated.                                                                                                                                                                                       | [Go Doc](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend/internal/service/domain/treecluster#TreeClusterService.HandleUpdateTree) |
+| `create tree`          | If the sensor was previously connected to a different tree with a tree cluster, the cluster's watering status is recalculated. If the new tree has a tree cluster, an update for that cluster is triggered.                                                                                                                                                                                  | [Go Doc](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend/internal/service/domain/treecluster#TreeClusterService.HandleCreateTree) |
+| `delete tree`          | If the status is updated, an update event is published.                                                                                                                                                                                                                                                                                                                                      | [Go Doc](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend/internal/service/domain/treecluster#TreeClusterService.HandleDeleteTree) |
+| `receive sensor data`  | The function does three things: it retrieves the tree associated with the given sensor ID, it calculates the new watering status, and it updates it if there is a change. If the status is updated, an update event is published.                                                                                                                                                            | [Go Doc](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend/internal/service/domain/treecluster#TreeClusterService.HandleCreateTree) |
+| `receive sensor data`  | The function finds the tree connected to the given sensor ID and checks if it is part of a tree group. If the tree is linked to a cluster, the watering status of the whole cluster is calculated using the latest sensor data. If the watering status calculated from the latest sensor data differs from the current status, the tree cluster is updated and an update event is published. | [Go Doc](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend/internal/service/domain/treecluster#TreeClusterService.HandleCreateTree) |
+| `update watering plan` | The function finds the tree connected to the given sensor ID and checks if it is part of a tree group. If the tree is linked to a cluster, the watering status of the whole cluster is calculated using the latest sensor data. If the watering status calculated from the latest sensor data differs from the current status, the tree cluster is updated and an update event is published. | [Go Doc](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend/internal/service/domain/treecluster#TreeClusterService.HandleCreateTree) |
 
 ## How to create new events?
 
