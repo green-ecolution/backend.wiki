@@ -3,7 +3,9 @@ Once you know what to test and have the environment ready, this section shows yo
 It includes one example for each of the three layers.
 
 ## Storage Layer
-```
+[The test below](https://github.com/green-ecolution/green-ecolution-backend/blob/4a70e4d7b26984d751d75008ded08571ce70b606/internal/storage/postgres/treecluster/create_test.go#L15) ensures that a TreeCluster entity is successfully created with the name "test". It verifies that no errors occur during creation, the resulting object is not nil, and its fields are correctly initialized. Key assertions include checking the name, generated ID, timestamps (CreatedAt, UpdatedAt), and default values for other fields such as address, description, moisture level, coordinates, watering status, soil condition, and archive status.
+
+```go
 t.Run("should create tree cluster with name", func(t *testing.T) {
    // given
    suite.ResetDB(t)
@@ -39,7 +41,7 @@ t.Run("should create tree cluster with name", func(t *testing.T) {
 ```
 
 ## Service Layer
-```
+```go
 t.Run("should return error when getting cluster count fails", func(t *testing.T) {
    wateringPlanRepo := storageMock.NewMockWateringPlanRepository(t)
    clusterRepo := storageMock.NewMockTreeClusterRepository(t)
@@ -65,7 +67,7 @@ t.Run("should return error when getting cluster count fails", func(t *testing.T)
 ```
 
 ## Server Layer
-```
+```go
 t.Run("should return status 200 for health check", func(t *testing.T) {
    app := fiber.New()
    app.Use(middleware.HealthCheck(nil))
