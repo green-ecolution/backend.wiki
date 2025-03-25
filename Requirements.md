@@ -18,6 +18,8 @@ To run and write backend tests, make sure the following are in place:
   - `suite.ResetDB()`
   - `suite.InsertSeed(...)`
 
+> **Anmerkung:** Erwähnen das Testcontainer verwendet werde, ist eine bekannte Sache und entsprechende Entwickler wissen gleich, das hier Docker verwendet wird (ansonsten auf Doku verweisen). Neben Datenbank wird im Storage Layer auch eine Keycloak instanz hochgefahren zum testen
+
 ## Service Layer
 
 - **No Docker required**
