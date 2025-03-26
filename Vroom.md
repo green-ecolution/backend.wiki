@@ -1,10 +1,20 @@
 ## Route Optimization for Vehicle Routing Problems
 Vroom is an open-source software designed for solving vehicle routing problems (VRP) efficiently. It provides fast and scalable solutions for optimizing delivery routes, ride-sharing logistics, and other transportation-related challenges.
 
-## Local deployment
-To set up a local environment to work with our system, spin up a container as described here [docker-vroom](https://github.com/VROOM-Project/vroom-docker)
+### Key Features
+- **Multi-vehicle routing**: Supports optimization for multiple vehicles with different capacities.
+- **Time windows**: Allows scheduling constraints for pickup and delivery tasks.
+- **Skill matching**: Assigns tasks to vehicles based on skill or type constraints.
+- **Priority handling**: Prioritizes certain jobs for more efficient route planning.
+- **Flexible objective functions**: Supports minimizing travel distance, duration, or balancing workloads.
+- **Integration with OpenStreetMap and OSRM/Valhalla**: Uses external routing engines for accurate distance and time calculations.
+- **Scalability**: Capable of handling thousands of jobs efficiently.
 
-Let's asome that we setup Vroom in a docker compose file like this:
+## Local Deployment
+To set up a local environment to work with our system, spin up a container as described here: [docker-vroom](https://github.com/VROOM-Project/vroom-docker)
+
+Let's assume that we set up Vroom in a Docker Compose file like this:
+
 ```yaml
 #! .docker/docker-compose.infra.yaml
 
@@ -33,7 +43,8 @@ networks:
     driver: bridge
 ```
 
-Then the green ecolution configuration would look like this:
+Then the Green Ecolution configuration would look like this:
+
 ```yaml
 #! config/config.<env>.yaml
 routing:
@@ -53,4 +64,6 @@ routing:
                 host: http://localhost:2525
 ```
 
-`start_point`, `end_point` and `watering-point` are needed to optimize the route with vroom. Here, `valhalla` is used. Each Routing Provider in the green ecolution system get a optimization parameter, which will prefer to the vroom instance
+`start_point`, `end_point`, and `watering_point` are needed to optimize the route with Vroom. Here, `valhalla` is used. Each routing provider in the Green Ecolution system receives an optimization parameter, which refers to the Vroom instance.
+
+For more details, visit the [official repository](https://github.com/VROOM-Project/vroom)
