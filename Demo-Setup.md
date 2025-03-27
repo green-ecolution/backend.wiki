@@ -4,7 +4,7 @@ A demo instance is available at <https://demo.green-ecolution.de>. This demo ins
 
 ## Run an instance locally
 
-If you want to experiment with the system by running it locally, you can use Docker Compose. The necessary Docker Compose file can be found here: <https://github.com/green-ecolution/green-ecolution-management/.docker/docker-compose.yaml>
+If you want to experiment with the system by running it locally, you can use Docker Compose. The necessary Docker Compose file can be found here: <https://github.com/green-ecolution/green-ecolution-backend/blob/develop/.docker/docker-compose.yaml>
 
 By default, some features are disabled in the provided Docker Compose setup. To unlock additional functionality, you need to start external services. The following features are disabled by default but can be enabled by running the required external services:
 
@@ -20,6 +20,6 @@ To enable one or more of these features, you can configure the appropriate envir
 Once the service has been launched with Docker Compose, the application can be accessed by typing <http://localhost:8123>
 
 ```bash
-wget https://github.com/green-ecolution/green-ecolution-management/.docker/docker-compose.yaml
+wget https://raw.githubusercontent.com/green-ecolution/green-ecolution-backend/refs/heads/develop/.docker/docker-compose.yaml
 docker compose up
 ```
