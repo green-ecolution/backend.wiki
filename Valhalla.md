@@ -1,0 +1,43 @@
+## Efficient route planning
+Valhalla is an open-source routing engine designed for fast and efficient route planning, supporting various transportation modes such as driving, cycling, walking, and transit. It provides customizable routing capabilities and precise turn-by-turn navigation.
+
+### Key Features
+Key Features of Valhalla Routing:
+- **Multi-Modal Routing**: Supports multiple transportation modes, including car, bicycle, pedestrian, and public transit.
+- **Turn-by-Turn Navigation**: Provides detailed navigation instructions.
+- **Customizable Costing Models**: Allows for tuning route calculations based on speed, time, or other factors.
+- **Time-Distance Matrix**: Computes travel times and distances between multiple locations efficiently.
+- **Elevation Data Integration**: Considers elevation changes in route calculations.
+- **OpenStreetMap-Based**: Uses OSM data for global coverage and accuracy.
+- **Flexible API**: Offers REST-based endpoints for routing, matrix calculations, and more.
+- **Toll & Traffic Consideration** Can factor in toll roads and real-time or historical traffic data.
+- **Offline Capability** – Can run without an internet connection with preloaded maps.
+
+## Local Deployment
+To set up a local environment to work with our system, spin up a container as described here: [docker-valhalla](https://github.com/nilsnolde/docker-valhalla)
+
+
+Let's assume that we set up Vroom in a Docker Compose file like this:
+
+```yaml
+#! .docker/docker-compose.infra.yaml
+
+services:
+  # [...]
+  valhalla:
+    image: ghcr.io/gis-ops/docker-valhalla/valhalla:latest
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./infra/valhalla/custom_files:/custom_files
+    deploy:
+      resources:
+        reservations:
+          cpus: "1"
+          memory: 256m
+        limits:
+          cpus: "2"
+          memory: 1g
+```
+
+For more details, visit the [official repository](https://github.com/valhalla/valhalla)
