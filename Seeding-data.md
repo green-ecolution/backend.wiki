@@ -8,6 +8,11 @@ The regions in the database need to be defined as the system needs to know exact
 
 Link to seeder: [01_regions.sql](https://github.com/green-ecolution/green-ecolution-backend/blob/develop/internal/storage/postgres/seed/01_regions.sql)
 
+The geometry is MultiPolygon geometry in Well-Known Binary (WKB) format to describe geographic shape.
+ * The first few bytes (0106000020E6100000) indicate the type of geometry.
+ * 01060000 → This signifies a MultiPolygon geometry.
+ * 20E6100000 → This suggests that the data is in SRID 4326 (WGS 84 coordinate system).
+
 ### Demo data
 Some demo data is added for development, testing, and quality assurance purposes. These data help simulate real-world scenarios and ensure that the application behaves as expected in various situations. However, this data is not necessary in the production environment and can be safely removed once the testing phase is complete.
 
