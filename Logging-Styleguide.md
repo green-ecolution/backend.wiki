@@ -8,7 +8,7 @@ Effective logging is a key part of any software application, providing insight i
 
 1. **Use Contextual Loggers**: Always use the logger retrieved from the context using `log := logger.GetLogger(ctx)`. This ensures that all logs contain the necessary request-specific metadata.
 
-2. **Log Levels**:
+2. **Log Levels**: Choose the appropriate logging level to reflect the severity and purpose of the log entry.
 
    - Use `INFO` for general application flow and expected behaviors.
 
@@ -23,6 +23,11 @@ Effective logging is a key part of any software application, providing insight i
 4. **Avoid Sensitive Data**: Ensure that no sensitive information, such as passwords or personal data, is logged.
 
 5. **Consistency**: Follow a consistent log message format throughout the application. Include important information such as the action performed, the outcome, and any relevant identifiers.
+
+```go
+log.Info("created new tree cluster", "cluster_id", cluster.ID, "user_id", userID)
+```
+This shows a clear message and structured key-value data, making it easy to search and analyze in logs.
 
 ### Error Logging in Layers
 
