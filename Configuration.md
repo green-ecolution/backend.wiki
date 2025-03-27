@@ -81,7 +81,7 @@ The configuration file must be placed in the `config/` directory. The base name 
 
 | Variable         | Description                      | Example Value                         |
 | ---------------- | -------------------------------- | ------------------------------------- |
-| `mqtt.enable`    | Enables MQTT functionality       | `true                                 |
+| `mqtt.enable`    | Enables MQTT functionality       | `true`                                 |
 | `mqtt.broker`    | MQTT broker URL                  | `eu1.cloud.thethings.industries:1883` |
 | `mqtt.client_id` | Client ID for MQTT               | `tree-sensor`                         |
 | `mqtt.username`  | Username for MQTT authentication | `sgr-students@zde`                    |
