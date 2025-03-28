@@ -16,4 +16,5 @@ Finally, the GPX file can be retrieved by an external device, such as a smartpho
 
 ![image](https://github.com/user-attachments/assets/2f841fda-9751-467e-acc8-c99c0505062f)
 
-> Anmerkung: Vielleicht einmal erwähnen, welche App wir nutzen als Beispiel?
+GPX (GPS Exchange Format) is an XML-based file format used for storing and exchanging GPS data. A GPX file contains geographic information such as waypoints, routes, and tracks, which can be used by GPS devices or mapping services. A GPX file can be imported in another App like [OsmAnd](https://osmand.net/).
+
