@@ -1,5 +1,5 @@
 ## Route Optimization for Vehicle Routing Problems
-Vroom is an open-source software designed for solving vehicle routing problems (VRP) efficiently. It provides fast and scalable solutions for optimizing delivery routes, ride-sharing logistics, and other transportation-related challenges.
+[Vroom](http://vroom-project.org/) is an open-source software designed for solving vehicle routing problems (VRP) efficiently. It provides fast and scalable solutions for optimizing delivery routes, ride-sharing logistics, and other transportation-related challenges.
 
 ### Key Features
 - **Multi-vehicle routing**: Supports optimization for multiple vehicles with different capacities.
@@ -64,6 +64,6 @@ routing:
                 host: http://localhost:2525
 ```
 
-`start_point`, `end_point`, and `watering_point` are needed to optimize the route with Vroom. Here, `valhalla` is used. Each routing provider in the Green Ecolution system receives an optimization parameter, which refers to the Vroom instance.
+`start_point`, `end_point` and `watering_point` are needed to optimize the route with Vroom. Here, `valhalla` is used. Each routing provider in the Green Ecolution system receives an optimization parameter, which refers to the Vroom instance.
 
 For more details, visit the [official repository](https://github.com/VROOM-Project/vroom)
