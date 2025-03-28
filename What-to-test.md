@@ -1,3 +1,5 @@
+> Anmerkung: Vielleicht in einem Satz erklären, dass auch andere Dateien, die nicht direkt mit einem Repo oder einer Schicht zusammenhängen, auch getestet werden sollen, sobald sie wichtige Dinge tun.
+
 ## Introduction
 Each layer has different responsibilities and therefore different things to test.
 This section gives you an overview of what kind of logic, behavior, and edge cases should be covered in Storage, Service, and Server tests.
