@@ -1,4 +1,4 @@
-> Anmerkung: Du springst direkt ins kalte Wasser mit dem Thema. Vielleicht einmal sagen, wofür wie ne Routing Logik brauchen? Nur, damit man checkt, was abgeht.
+Green Ecolution provides a service for managing watering planning. Users can create irrigation schedules and select tree groups that need watering. Based on these selections, the system calculates an optimized route, including necessary refill points, to ensure an efficient irrigation process.
 
 ## Overview
 
