@@ -1,6 +1,6 @@
 Seeding data refers to the filling of a database with initial or sample data. This data is used either to provide the necessary base values for the database or to provide test data for development purposes. Seeding helps to start the database in a defined state so that the application or system can be properly tested and developed.
 
-This system use data seeder for two reasons:
+This system use data seeder for the following reasons:
 
 ### Regions in an area
 
