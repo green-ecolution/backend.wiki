@@ -12,9 +12,7 @@ The process begins with Green Ecolution. Here a users can select specific tree c
 
 Once the optimal waypoints are determined, Valhalla takes over to generate the actual route. It processes the optimized stops and converts them into a navigable path. This route is then exported as a GPX file, a widely used format for GPS track data. The file is uploaded to an S3 bucket or another storage solution, making it easily accessible.
 
-Finally, the GPX file can be retrieved by an external device, such as a smartphone or GPS navigation system. This allows users to follow the optimized route seamlessly, ensuring efficient and precise execution of irrigation tasks. By integrating route optimization and navigation, this process streamlines operations while promoting sustainability.
+Finally, the GPX (GPS Exchange Format) file can be retrieved by an external device, such as a smartphone or GPS navigation system. This allows users to follow the optimized route seamlessly, ensuring efficient and precise execution of irrigation tasks. By integrating route optimization and navigation, this process streamlines operations while promoting sustainability. GPX is an XML-based file format used for storing and exchanging GPS data. A GPX file contains geographic information such as waypoints, routes, and tracks, which can be used by GPS devices or mapping services like [OsmAnd](https://osmand.net/).
 
 ![image](https://github.com/user-attachments/assets/2f841fda-9751-467e-acc8-c99c0505062f)
-
-GPX (GPS Exchange Format) is an XML-based file format used for storing and exchanging GPS data. A GPX file contains geographic information such as waypoints, routes, and tracks, which can be used by GPS devices or mapping services. A GPX file can be imported in another App like [OsmAnd](https://osmand.net/).
 
