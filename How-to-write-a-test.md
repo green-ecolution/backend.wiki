@@ -1,3 +1,7 @@
+> Anmerkung: Mir sind die Beispiele zu konkret. Ich hätte mir eher eine Guideline gewünscht, wie man generell Tests in unserem System schreibt, da nicht nur Tests in der Storage/Service oder Server Layer geschrieben werden sollten. 
+Mir geht es auch darum z.B. zu wissen, welche Art von Test-Schreibweise genutzt wird, wie die Benennung von Tests ist …
+Vielleicht auch zu wissen, wie man sagen kann, welche mock-Dateien erstellt werden sollen, wie diese erstellt werden können etc.
+
 ## Introduction
 Once you know what to test and have the environment ready, this section shows you how to actually write tests.
 It includes one example for each of the three layers.
