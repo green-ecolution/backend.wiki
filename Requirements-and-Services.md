@@ -1,5 +1,5 @@
 In order to use the system, multiple services are required:
-- [MQTT](https://github.com/mqtt) (Message Queuing Telemetry Transport) Integration: lightweight messaging protocol designed for low-bandwidth or unreliable networks, commonly used in IoT
+- [MQTT](https://github.com/mqtt) (Message Queuing Telemetry Transport) Integration: Lightweight messaging protocol designed for low-bandwidth or unreliable networks, commonly used in IoT
 - [Postgress](https://github.com/postgres/postgres): Database to store trees, vehicles etc.
 - [Valhalla](https://github.com/valhalla/valhalla): Routing engine that provides fast and customizable route planning
 - [ORS](https://github.com/GIScience/openrouteservice) (openrouteservice): Routing platform that provides directions, geocoding, and route 
