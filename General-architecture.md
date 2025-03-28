@@ -14,3 +14,9 @@ Key Principles of Clean Architecture:
 - Focus on business logic – Core functionality remains pure and framework-agnostic.
 
 By following Clean Architecture, developers create systems that are resilient to change, easier to refactor, and scalable as requirements evolve. Whether you're building a small app or an enterprise solution, it helps keep your codebase clean, structured, and future-proof.
+
+## Current Architecture
+1. Domain Layer (Business Logic): Entities
+2. Application Layer: Interfaces and USerService (Use Cases & Interfaces)
+3. Infrastructure Layer: Frameworks & External Services
+4. Presentation Layer: Controllers
