@@ -8,7 +8,7 @@ Key Principles of Clean Architecture:
 - ✅  Decoupled from UI & Infrastructure – Switching databases or frontends doesn’t break the application.
 - ✅ Clear Boundaries – Layers (Entities, Use Cases, Interfaces, Delivery) have well-defined responsibilities.
 
-### Reasons to use Clean Architecture
+## Reasons to use Clean Architecture
 - Long-term maintainability – Changes in one layer don’t ripple across the system.
 - Flexibility – Easily adapt to new technologies (e.g., swapping REST for GraphQL).
 - Focus on business logic – Core functionality remains pure and framework-agnostic.
@@ -20,3 +20,8 @@ By following Clean Architecture, developers create systems that are resilient to
 2. Application Layer: Interfaces and USerService (Use Cases & Interfaces)
 3. Infrastructure Layer: Frameworks & External Services
 4. Presentation Layer: Controllers
+
+### Cloud-Native Application: Scalable and resilient Software
+A cloud-native application is designed from the ground up to leverage the full potential of cloud computing. Unlike traditional monolithic apps, cloud-native apps are built using microservices, containers, orchestration, and DevOps automation, enabling faster development, scalability, and resilience.
+
+By using Containerizing of services with Docker and deploying on Kubernetes for auto-scaling this project can use CI/CD.
