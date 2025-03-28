@@ -14,7 +14,7 @@ To run and write backend tests, make sure the following are in place:
 - **Requires Docker**:
   - Uses a real PostgreSQL database
   - Docker container provides the DB instance
-- DB is reset and seeded using helpers:
+- **Reset DB and seed data using helpers:**
   - `suite.ResetDB()`
   - `suite.InsertSeed(...)`
 
