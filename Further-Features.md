@@ -15,13 +15,14 @@ This logic must be implemented outside of VROOM, as it currently doesn’t suppo
 
 ---
 
-## Support for Flowerbeds and other Green Areas
-At the moment, our system only supports trees as plant entities. A future extension could introduce flowerbeds or other green areas.
+## Support for Flowerbeds and other vegetation
+At the moment, our system only supports trees. A future extension could introduce flowerbeds or other vegetation.
 These types of vegetation come with different requirements (e.g. required watering amount), so simply copying the tree logic would not be sufficient. This would require:
 
 - New entity types in the data model
 - Adjusted logic for watering plans and monitoring
-- Possibly different UI components
+- Different UI components
+- New swagger endpoint
 
 ---
 
