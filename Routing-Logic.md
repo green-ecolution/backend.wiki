@@ -1,3 +1,5 @@
+> Anmerkung: Du springst direkt ins kalte Wasser mit dem Thema. Vielleicht einmal sagen, wofür wie ne Routing Logik brauchen? Nur, damit man checkt, was abgeht.
+
 ## Overview
 
 [[Vroom]] is used to optimize irrigation points that need to be visited and to implement a refill logic. Essentially, Vroom is responsible for optimizing the irrigation schedule.
@@ -13,3 +15,5 @@ Once the optimal waypoints are determined, Valhalla takes over to generate the a
 Finally, the GPX file can be retrieved by an external device, such as a smartphone or GPS navigation system. This allows users to follow the optimized route seamlessly, ensuring efficient and precise execution of irrigation tasks. By integrating route optimization and navigation, this process streamlines operations while promoting sustainability.
 
 ![image](https://github.com/user-attachments/assets/2f841fda-9751-467e-acc8-c99c0505062f)
+
+> Anmerkung: Vielleicht einmal erwähnen, welche App wir nutzen als Beispiel?
