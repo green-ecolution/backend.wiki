@@ -33,5 +33,7 @@ We use the [Gitflow workflow](https://www.gitkraken.com/learn/git/git-flow) to m
 - `hotfix/*`: Emergency Fixes
 - `refactor/*`: Fixes to the code without changing functionality
 
+> Anmerkung: Es gibt auch /release. Vielleicht suchst du am besten eine offizielle Auflistung und verlinkst diese ebenfalls noch hier und sagst, dass das hier Beispiele sind.
+
 ## Workflow summary
 All changes are submitted via Pull Requests (PRs). If you have merge conflicts please use rebase instead of merge to fix this. As soon as one person approves your PR, merge it into develop.
