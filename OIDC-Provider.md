@@ -51,3 +51,5 @@ For the full technical description, refer to: [Section 4.1 Authorization Code Gr
 
 
 > **Anmerkung** Kon beschreibt weiter Keycloak webseite (attribute, rollen) ...
+
+> **Anmerkung**: Den Login Flow vielleicht noch mit reinbringen? [[User Authentifizierung]]
