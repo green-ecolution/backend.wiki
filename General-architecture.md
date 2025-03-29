@@ -17,9 +17,8 @@ By following Clean Architecture, developers create systems that are resilient to
 
 ## Current Architecture
 1. Domain Layer (Business Logic): Entities
-2. Application Layer: Interfaces and USerService (Use Cases & Interfaces)
-3. Infrastructure Layer: Frameworks & External Services
-4. Presentation Layer: Controllers
+2. Application Layer: Interfaces
+3. Presentation Layer: Controllers
 
 ### Cloud-Native Application: Scalable and resilient Software
 A cloud-native application is designed from the ground up to leverage the full potential of cloud computing. Unlike traditional monolithic apps, cloud-native apps are built using microservices, containers, orchestration, and DevOps automation, enabling faster development, scalability, and resilience.
