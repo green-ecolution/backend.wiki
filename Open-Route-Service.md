@@ -7,7 +7,7 @@ OpenRouteService (ORS) is an open-source routing service that provides various n
 - Turn-by-turn directions: Provides detailed navigation instructions.
 - Uses OpenStreetMap (OSM) data, allowing self-hosting for privacy or specialized needs.
 
-## Local Deployment
+### Local Deployment
 To set up a local environment to work with our system, spin up a container as described here: [openrouteservice#installation](https://github.com/GIScience/openrouteservice#installation)
 
 
