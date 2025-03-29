@@ -49,7 +49,21 @@ This keeps credentials secure, as the app never sees the user's password.
 
 For the full technical description, refer to: [Section 4.1 Authorization Code Grant](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1)
 
+### Keycloack
+For Identity and Access Management keycloack is used. Keycloack supports multiple Realms which acts as a security domain, meaning that users, roles, and clients within one realm are completely separate from those in another. In this way it is possible to separate development, stage, and production environment. 
+
+A Client in Keycloak represents an application or service that relies on Keycloak for authentication and authorization. To specify:
+- green-ecolution-backend (backend API)
+- green-ecolution-frontend (web app)
+
+A User represents a person who logs into a Keycloak-protected system.
+Users can have roles, groups, and permissions assigned to them. The project added multiple custom attributes to keycloack User profile:
+- user_roles: Company (green-ecolution, tbz, smarte-grenzregion)
+- status: available or absent:
+- driving_licenses: B, BE, C, CE
+- ttn
 
 > **Anmerkung** Kon beschreibt weiter Keycloak webseite (attribute, rollen) ...
+> **Anmerkung** Was macht ttn? und minio-policy
 
 > **Anmerkung**: Den Login Flow vielleicht noch mit reinbringen? [[User Authentifizierung]]
