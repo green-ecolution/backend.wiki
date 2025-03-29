@@ -17,7 +17,7 @@ Key Features of Valhalla Routing:
 To set up a local environment to work with our system, spin up a container as described here: [docker-valhalla](https://github.com/nilsnolde/docker-valhalla)
 
 
-Let's assume that we set up Vroom in a Docker Compose file like this:
+Let's assume that we set up valhalla in a Docker Compose file like this:
 
 ```yaml
 #! .docker/docker-compose.infra.yaml
