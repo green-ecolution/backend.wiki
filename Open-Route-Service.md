@@ -49,3 +49,19 @@ OpenRouteService can used to calculate a route and Vroom to optimize it.
 For further configuration information refer to [wiki/Vroom](https://github.com/green-ecolution/green-ecolution-backend/wiki/Vroom)
 
 For more details, visit the [official repository](https://github.com/GIScience/openrouteservice)
+
+## Differences between Valhalla and ORS
+While Valhalla is highly dynamic and supporting on-the-fly route calculations with minimal preprocessing on the opposite site ORS requires more preprocessing, meaning changes to routing data take longer to propagate.
+
+A small comparison:
+| Feature                 | Valhalla | ORS |
+| :----------------       | :------  | :------ |
+| Dynamic Costing         |✅ Yes    |❌ No|
+| Elevation Data          |✅ Yes    |✅ Yes|
+| Turn-by-turn Navigation |✅ Yes    |✅ Yes|
+| Matrix API              |✅ Yes    |✅ Yes|
+| Isochrone API           |✅ Yes    |✅ Yes|
+| Customizable Profiles   |✅ Yes    |✅ Limited|
+| MLive Traffic Support   |✅ Yes    |❌ No|
+
+
