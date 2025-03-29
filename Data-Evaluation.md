@@ -82,4 +82,4 @@ For example, if a tree cluster contains trees from both the 1st and 2nd years, t
 
 ### Important Note: Watering Plan Overrides
 
-After trees have been watered, sensors need some time to detect and reflect this change in soil moisture. During this transitional period, the system allows the manually set watering plans to override the automatic sensor-based evaluation status. This ensures the watering status displayed to users is always accurate, even when sensor readings have not yet stabilized.
+After trees have been watered, sensors need some time to detect and reflect this change in soil moisture. During this transitional period, the system allows the manually set watering plans to override the automatic sensor-based evaluation status. This ensures the watering status displayed to users is always accurate, even when sensor readings have not yet stabilized. For further information read chapter [Scheduler](https://github.com/green-ecolution/green-ecolution-backend/wiki/Scheduler).
