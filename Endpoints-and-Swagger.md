@@ -1,4 +1,4 @@
-### 1. What is Swagger?
+### What is Swagger?
 Swagger is an open-source framework used to design, document, and test RESTful APIs. It provides an interactive **Swagger UI** that allows developers to explore API endpoints, send test requests, and view responses without using external tools like Postman.
 
 Swagger follows the **OpenAPI Specification (OAS)**, which standardizes API documentation. This makes it easier to share and understand API structures across teams.
@@ -8,7 +8,7 @@ In our backend, we use Swagger to automatically generate up-to-date, interactive
 For more details, visit: https://github.com/swaggo/swag
 
 
-### 2. Swagger in Our Backend
+### Swagger in Our Backend
 
 In our system, Swagger is integrated using the [Swaggo](https://github.com/swaggo/swag) tool, which parses specially formatted comments in our Go code to generate an OpenAPI definition.
 
@@ -19,7 +19,7 @@ Example: https://app.dev.green-ecolution.de/api/v1/swagger
 
 All configuration is automatically generated during build time, so the documentation always reflects the current state of the code.
 
-### 3. How Are Routes and Models Documented?
+### How Are Routes and Models Documented?
 
 We use Swaggo annotations directly in our Go code to define API routes, request/response types, and metadata.
 
@@ -29,7 +29,7 @@ To keep this documentation focused, we won’t go into detail here. For a comple
 
 If needed, examples of annotation usage can be found in the codebase (e.g., [GetAppInfo() route](https://github.com/green-ecolution/green-ecolution-backend/blob/develop/internal/server/http/handler/v1/info/handler.go)).
 
-## 4. Swagger Authentication with Keycloak
+## Swagger Authentication with Keycloak
 Our system secures API access using **Keycloak**, an identity and access management solution. When accessing protected API endpoints in Swagger, users must first authenticate via **OAuth2 (accessCode flow)**.
 
 #### Authentication Process:
