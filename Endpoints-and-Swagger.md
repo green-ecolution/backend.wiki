@@ -12,19 +12,14 @@ For more details, visit: https://github.com/swaggo/swag
 
 In our system, Swagger is integrated using the [Swaggo](https://github.com/swaggo/swag) tool, which parses specially formatted comments in our Go code to generate an OpenAPI definition.
 
-The Swagger UI is accessible at: `https://<domain>/api/v1/swagger`
+The Swagger UI is accessible at:
+https://<domain>/api/v1/swagger
 
 Example: https://app.dev.green-ecolution.de/api/v1/swagger
 
 All configuration is automatically generated during build time, so the documentation always reflects the current state of the code.
 
-
-### 3.  Overview of Available Endpoints
-Our backend provides multiple REST endpoints grouped by functionality.
-
-These [endpoints](https://github.com/green-ecolution/green-ecolution-backend/blob/develop/internal/server/http/router.go) and others can be explored interactively through the Swagger UI.
-
-### 4. How Are Routes and Models Documented?
+### 3. How Are Routes and Models Documented?
 
 We use Swaggo annotations directly in our Go code to define API routes, request/response types, and metadata.
 
@@ -34,7 +29,7 @@ To keep this documentation focused, we won’t go into detail here. For a comple
 
 If needed, examples of annotation usage can be found in the codebase (e.g., [GetAppInfo() route](https://github.com/green-ecolution/green-ecolution-backend/blob/develop/internal/server/http/handler/v1/info/handler.go)).
 
-## 5. Swagger Authentication with Keycloak
+## 4. Swagger Authentication with Keycloak
 Our system secures API access using **Keycloak**, an identity and access management solution. When accessing protected API endpoints in Swagger, users must first authenticate via **OAuth2 (accessCode flow)**.
 
 #### Authentication Process:
