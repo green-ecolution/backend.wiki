@@ -49,6 +49,9 @@ This keeps credentials secure, as the app never sees the user's password.
 
 For the full technical description, refer to: [Section 4.1 Authorization Code Grant](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1)
 
+### Login Flow
+![image](https://github.com/user-attachments/assets/51b0601d-6be7-4df2-aa1a-f930daf7560b)
+
 ### Keycloack
 For Identity and Access Management keycloack is used. Keycloack supports multiple Realms which acts as a security domain, meaning that users, roles, and clients within one realm are completely separate from those in another. In this way it is possible to separate development, stage, and production environment. 
 
@@ -58,12 +61,11 @@ A Client in Keycloak represents an application or service that relies on Keycloa
 
 A User represents a person who logs into a Keycloak-protected system.
 Users can have roles, groups, and permissions assigned to them. The project added multiple custom attributes to keycloack User profile:
-- user_roles: Company (green-ecolution, tbz, smarte-grenzregion)
-- status: available or absent:
+- Minio Policy: Access S3 
+- user_roles: The company of the user (green-ecolution, tbz, smarte-grenzregion)
+- status: User status (available or absent)
 - driving_licenses: B, BE, C, CE
-- ttn
+- ttn: Used for [Flasher](https://github.com/green-ecolution/EcoDrizzleFlasher) to access API-Key
 
 > **Anmerkung** Kon beschreibt weiter Keycloak webseite (attribute, rollen) ...
 > **Anmerkung** Was macht ttn? und minio-policy
-
-> **Anmerkung**: Den Login Flow vielleicht noch mit reinbringen? [[User Authentifizierung]]
