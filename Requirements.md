@@ -11,14 +11,12 @@ To run and write backend tests, make sure the following are in place:
 
 ## Storage Layer
 
-- **Requires Docker**:
+- **Requires Docker**, since the tests use [Testcontainers](https://golang.testcontainers.org/) to spin up:
   - Uses a real PostgreSQL database
-  - Docker container provides the DB instance
+  - A **Keycloak instance** for authentication testing
 - **Reset DB and seed data using helpers:**
   - `suite.ResetDB()`
   - `suite.InsertSeed(...)`
-
-> **Anmerkung:** Erwähnen das Testcontainer verwendet werde, ist eine bekannte Sache und entsprechende Entwickler wissen gleich, das hier Docker verwendet wird (ansonsten auf Doku verweisen). Neben Datenbank wird im Storage Layer auch eine Keycloak instanz hochgefahren zum testen
 
 ## Service Layer
 
