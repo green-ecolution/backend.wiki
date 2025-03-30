@@ -16,4 +16,4 @@ While the project is created in collaboration with the local green space managem
 
 For more information please refer to:
 - [Project website](https://green-ecolution.de/)
-- [University of Applied Sciences Flensburg](https://hs-flensburg.de/)
+- [University of Applied Sciences Flensburg](https://hs-flensburg.de/en)
