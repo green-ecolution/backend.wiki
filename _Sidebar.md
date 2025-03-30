@@ -38,7 +38,7 @@
 1. [[Routing Logic]]
 1. [[Vroom]]
 1. [[Valhalla]]
-1. [[Open Routes Service]]
+1. [[Openrouteservice]]
 
 ## S3
 1. [[S3]]
