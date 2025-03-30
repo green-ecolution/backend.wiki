@@ -56,8 +56,12 @@ For the full technical description, refer to: [Section 4.1 Authorization Code Gr
 For Identity and Access Management keycloack is used. Keycloack supports multiple Realms which acts as a security domain, meaning that users, roles, and clients within one realm are completely separate from those in another. In this way it is possible to separate development, stage, and production environment. 
 
 A Client in Keycloak represents an application or service that relies on Keycloak for authentication and authorization. To specify:
+- flasher-client
+- argocd
+- minio
 - green-ecolution-backend (backend API)
 - green-ecolution-frontend (web app)
+- plugins
 
 A User represents a person who logs into a Keycloak-protected system.
 Users can have roles, groups, and permissions assigned to them. The project added multiple custom attributes to keycloack User profile:
