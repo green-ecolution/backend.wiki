@@ -13,10 +13,6 @@ make setup       # for linux
 make setup/macos # for macOS
 ```
 
-> Anmerkung: was ist mit Windoof? 
-
-> Wird nicht unterstützt! sonst müssen wir die gesamte make file anders aufbauen
-
 `make setup` installs all necessary tools. Additional dependencies required by the system are described in the following sections.
 
 ### Linux Setup
@@ -125,10 +121,6 @@ The Windows-only development environment is not supported by us and is not descr
 ## Configuration
 
 The configuration files are located under `config/` and are encrypted in this repository. They can be decrypted using `sops`. To decrypt the configurations, the private key must be available. The private key is stored securely (e.g., in Vaultwarden) and can be downloaded from there. It must be placed in the file `$XDG_CONFIG_HOME/age/keys.txt` (see [sops docs](https://getsops.io/docs/) for more informationen).
-
-> Anmerkung: Gibt es einen Command für sops, den du beschreiben/verlinken kannst oder ne Doku verlinkten wie man sops nutzen kann? Ansonsten weiß man nicht so (aka. ich wüsste sonst nicht) was ich machen soll.
-
-> Verstehe die Anmerkung nicht so ganz, im Absatz habe ich auf die sops doku verwiesen, oder man ist schlau genug und schaut in der Makefile nach welcher befehl ausgeführt wird
 
 ```bash
 make config/dec ENV=[dev,stage,prod]   # default: dev
