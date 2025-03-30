@@ -66,6 +66,3 @@ Users can have roles, groups, and permissions assigned to them. The project adde
 - status: User status (available or absent)
 - driving_licenses: B, BE, C, CE
 - ttn: Used for [Flasher](https://github.com/green-ecolution/EcoDrizzleFlasher) to access API-Key
-
-> **Anmerkung** Kon beschreibt weiter Keycloak webseite (attribute, rollen) ...
-> **Anmerkung** Was macht ttn? und minio-policy
