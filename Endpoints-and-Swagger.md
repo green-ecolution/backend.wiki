@@ -12,8 +12,7 @@ For more details, visit: https://github.com/swaggo/swag
 
 In our system, Swagger is integrated using the [Swaggo](https://github.com/swaggo/swag) tool, which parses specially formatted comments in our Go code to generate an OpenAPI definition.
 
-The Swagger UI is accessible at:
-https://<domain>/api/v1/swagger
+The Swagger UI is accessible at: `https://<domain>/api/v1/swagger`
 
 Example: https://app.dev.green-ecolution.de/api/v1/swagger
 
