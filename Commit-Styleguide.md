@@ -5,9 +5,6 @@ Each commit message should be:
 
 - Short and meaningful (aim for under 72 characters in the subject line)
 - Written in english
-- Structured according to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format
-
-> Anmerkung: ich finde das hier doppelt gemoppelt und würde das Format löschen. Man sieht ja bei den Beispielen wie das Format auszusehen hat.
 
 ### General Format:
 ```
@@ -21,7 +18,7 @@ fix: correct DB seed for tree test data
 ---
 
 ## Gitflow
-We use the [Gitflow workflow](https://www.gitkraken.com/learn/git/git-flow) to manage branches and releases.
+We use the Gitflow workflow to manage branches and releases. You can find examples and more information [here](https://www.gitkraken.com/learn/git/git-flow).
 
 ### Main branches
 
@@ -34,6 +31,7 @@ We use the [Gitflow workflow](https://www.gitkraken.com/learn/git/git-flow) to m
 - `fix/*` or `bugfix/*`: Fixes
 - `hotfix/*`: Emergency Fixes
 - `refactor/*`: Fixes to the code without changing functionality
+- `release`: For production releases
 
 > Anmerkung: Es gibt auch /release. Vielleicht suchst du am besten eine offizielle Auflistung und verlinkst diese ebenfalls noch hier und sagst, dass das hier Beispiele sind.
 
