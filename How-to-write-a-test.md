@@ -1,12 +1,61 @@
-> Anmerkung: Mir sind die Beispiele zu konkret. Ich hätte mir eher eine Guideline gewünscht, wie man generell Tests in unserem System schreibt, da nicht nur Tests in der Storage/Service oder Server Layer geschrieben werden sollten. 
-Mir geht es auch darum z.B. zu wissen, welche Art von Test-Schreibweise genutzt wird, wie die Benennung von Tests ist …
-Vielleicht auch zu wissen, wie man sagen kann, welche mock-Dateien erstellt werden sollen, wie diese erstellt werden können etc.
+## Test Guidelines
 
-## Introduction
-Once you know what to test and have the environment ready, this section shows you how to actually write tests.
-It includes one example for each of the three layers.
+This section provides general rules and best practices for writing tests in this project. These guidelines help ensure tests are consistent, readable, and easy to maintain.
 
-## Storage Layer
+### General Structure
+
+- Follow the pattern: `t.Run("should ...", func(t *testing.T) { ... })`
+- Structure tests into three parts:  
+  1. **Setup / Given**  
+  2. **Execution / When**  
+  3. **Assertions / Then**
+
+### Test Naming
+
+- Test function names should clearly describe what’s being tested.
+  ```go
+  func TestUserService_CreateUser(t *testing.T) { ... }
+  ```
+- Inside the test, use descriptive `t.Run(...)` names:
+  - ✅ `t.Run("should create user successfully", ...)`
+  - ✅ `t.Run("should return error if email is invalid", ...)`
+- Avoid vague names like:
+  - ❌ `t.Run("test1", ...)`
+  - ❌ `t.Run("check something", ...)`
+
+### Mock Usage
+
+- Use **mocks** to isolate logic in Service and Server layer tests.
+- All mocks are placed in `/internal/storage/_mock/` or `/internal/service/_mock/`
+- Mocks are generated using `mockery`:
+  ```bash
+  mockery --name=YourInterfaceName --output=internal/storage/_mock --outpkg=_mock
+  ```
+- Run mock generation **whenever a storage interface is created or updated**.
+
+### When to Use What
+
+| Layer      | Type             | Uses Mocks? | Needs DB? | Notes                        |
+|------------|------------------|-------------|-----------|------------------------------|
+| Storage    | Integration test | ❌          | ✅        | Real DB, real queries        |
+| Service    | Unit test        | ✅          | ❌        | Tests logic using mocks      |
+| Server     | HTTP test        | ✅/❌        | ❌/✅     | Often uses Fiber test tools  |
+| Middleware | Unit test        | ❌          | ❌        | Can be tested with HTTP tools|
+
+### Good Practices
+
+- Use `assert.NoError(t, err)` to check for errors before other assertions.
+- Prefer specific assertions over general ones:
+  - ✅ `assert.Equal(t, 3, count)`
+  - ❌ `assert.True(t, count == 3)`
+- Make tests **fast** and **independent** – no test should depend on another.
+
+---
+
+## Examples
+Once you know what to test and have the environment ready, this section shows you an example for every layer.
+
+### Storage Layer
 [The test below](https://github.com/green-ecolution/green-ecolution-backend/blob/4a70e4d7b26984d751d75008ded08571ce70b606/internal/storage/postgres/treecluster/create_test.go#L15) ensures that a TreeCluster entity is successfully created with the name "test". It verifies that no errors occur during creation, the resulting object is not nil, and its fields are correctly initialized. Key assertions include checking the name, generated ID, timestamps (CreatedAt, UpdatedAt), and default values for other fields such as address, description, moisture level, coordinates, watering status, soil condition, and archive status.
 
 ```go
@@ -44,7 +93,7 @@ t.Run("should create tree cluster with name", func(t *testing.T) {
 })
 ```
 
-## Service Layer
+### Service Layer
 [This test](https://github.com/green-ecolution/green-ecolution-backend/blob/4a70e4d7b26984d751d75008ded08571ce70b606/internal/service/domain/evaluation/evaluation_test.go#L72) checks what happens when there's a problem getting the number of tree clusters. It sets up fake (mock) data sources and makes the cluster repository return an error on purpose. Then it runs the GetEvaluation function and makes sure:
 
 * An error is returned.
@@ -78,7 +127,7 @@ t.Run("should return error when getting cluster count fails", func(t *testing.T)
 })
 ```
 
-## Server Layer
+### Server Layer
 [This test](https://github.com/green-ecolution/green-ecolution-backend/blob/4a70e4d7b26984d751d75008ded08571ce70b606/internal/server/http/middleware_test.go#L17) checks that the health check endpoint works correctly. It sets up a simple app with a health check route, sends a GET request to /health, and makes sure:
 
 * There’s no error in the request.
