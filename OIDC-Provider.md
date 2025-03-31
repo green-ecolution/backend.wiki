@@ -65,8 +65,8 @@ A Client in Keycloak represents an application or service that relies on Keycloa
 
 A User represents a person who logs into a Keycloak-protected system.
 Users can have roles, groups, and permissions assigned to them. The project added multiple custom attributes to keycloack user profile:
-- Minio Policy: Access S3 
-- user_roles: The company of the user (green-ecolution, tbz, smarte-grenzregion)
-- status: User status (available or absent)
-- driving_licenses: B, BE, C, CE
-- ttn: Used for [Flasher](https://github.com/green-ecolution/EcoDrizzleFlasher) to access API-Key
+- `minio_policy`: Access S3 
+- `user_roles`: The company of the user (green-ecolution, tbz, smarte-grenzregion)
+- `status`: User status (available or absent)
+- `driving_licenses`: B, BE, C, CE
+- `ttn`: Used for [Flasher](https://github.com/green-ecolution/EcoDrizzleFlasher) to access API-Key
