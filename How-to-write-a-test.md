@@ -40,7 +40,7 @@ This section provides general rules and best practices for writing tests in this
 | Storage    | Integration test | ❌          | ✅        | Real DB, real queries        |
 | Service    | Unit test        | ✅          | ❌        | Tests logic using mocks      |
 | Server     | HTTP test        | ✅/❌        | ❌/✅     | Often uses Fiber test tools  |
-| Middleware | Unit test        | ❌          | ❌        | Can be tested with HTTP tools|
+| Middleware | Unit test        | ❌          | ❌        |  |
 
 ### Good Practices
 
