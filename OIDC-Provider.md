@@ -2,7 +2,7 @@
 
 An **OpenID Connect (OIDC) provider** is a service that helps with identity and authentication. It is based on the **OAuth 2.0 protocol** and provides a standard way to verify users securely. It allows Single Sign-On (SSO), so users can log in once and access different services. It also provides tokens that allow users to access APIs securely. More about it you can folow [datatracker.ietf.org](https://datatracker.ietf.org/doc/html/rfc6749)
 
-### OIDC Configuration in Our System
+### OIDC Configuration in our System
 In our backend system, the **OIDC provider** is set up using a central configuration structure. This structure defines all important endpoints and access details. These values are loaded from a YAML configuration file. The file contains:
 
 - The base URL of the Keycloak server  
@@ -53,7 +53,7 @@ For the full technical description, refer to: [Section 4.1 Authorization Code Gr
 ![image](https://github.com/user-attachments/assets/51b0601d-6be7-4df2-aa1a-f930daf7560b)
 
 ### Keycloack
-For Identity and Access Management keycloack is used. Keycloack supports multiple Realms which acts as a security domain, meaning that users, roles, and clients within one realm are completely separate from those in another. In this way it is possible to separate development, stage, and production environment. 
+For Identity and Access Management Keycloack is used. Keycloack supports multiple Realms which acts as a security domain, meaning that users, roles, and clients within one realm are completely separate from those in another. In this way it is possible to separate development, stage, and production environment. 
 
 A Client in Keycloak represents an application or service that relies on Keycloak for authentication and authorization. To specify:
 - flasher-client
@@ -64,7 +64,7 @@ A Client in Keycloak represents an application or service that relies on Keycloa
 - plugins
 
 A User represents a person who logs into a Keycloak-protected system.
-Users can have roles, groups, and permissions assigned to them. The project added multiple custom attributes to keycloack User profile:
+Users can have roles, groups, and permissions assigned to them. The project added multiple custom attributes to keycloack user profile:
 - Minio Policy: Access S3 
 - user_roles: The company of the user (green-ecolution, tbz, smarte-grenzregion)
 - status: User status (available or absent)
