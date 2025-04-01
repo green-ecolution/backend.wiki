@@ -31,7 +31,6 @@
 1. [[Data Evaluation]]
 
 ## API Documentation
-1. [[Backend Client]]
 1. [[Endpoints and Swagger]]
 
 ## Routing Logic
