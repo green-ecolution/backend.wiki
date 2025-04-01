@@ -45,10 +45,30 @@ ors-app:
       - app-network
 ```
 
-OpenRouteService can used to calculate a route and Vroom to optimize it.
-For further configuration information refer to [wiki/Vroom](https://github.com/green-ecolution/green-ecolution-backend/wiki/Vroom)
+OpenRouteService can used to calculate a route and Vroom to optimize it. For further configuration information refer to [[Vroom]]. For more details to Openrouteservice, visit the [official repository](https://github.com/GIScience/openrouteservice)
 
-For more details, visit the [official repository](https://github.com/GIScience/openrouteservice)
+Then the Green Ecolution configuration would look like this:
+
+```yaml
+#! config/config.<env>.yaml
+routing:
+    start_point:
+        - 9.434764259345679
+        - 54.768731253913806
+    end_point:
+        - 9.434764259345679
+        - 54.768731253913806
+    watering_point:
+        - 9.434764259345679
+        - 54.768731253913806
+    ors:
+        host: http://localhost:8080/ors
+        optimization:
+            vroom:
+                host: http://localhost:2525
+```
+
+`start_point`, `end_point` and `watering_point` are needed to optimize the route with [[Vroom]].
 
 ## Differences between Valhalla and ORS
 While Valhalla is highly dynamic and supporting on-the-fly route calculations with minimal preprocessing on the opposite site ORS requires more preprocessing, meaning changes to routing data take longer to propagate.
