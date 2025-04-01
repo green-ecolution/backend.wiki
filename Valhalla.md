@@ -40,7 +40,7 @@ services:
           memory: 1g
 ```
 
-Valhalla is used to calculate a route and Vroom to optimize it. For further configuration information refer to [[Vroom]]. For more details about Valhalla, visit the [official repository](https://github.com/valhalla/valhalla)
+Valhalla is used to calculate a route and Vroom to optimize it. For further configuration information refer to [[Vroom]]. For more details about Valhalla, visit the [official repository](https://github.com/valhalla/valhalla).
 
 Then the Green Ecolution configuration would look like this:
 
