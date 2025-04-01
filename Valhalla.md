@@ -40,7 +40,27 @@ services:
           memory: 1g
 ```
 
-Valhalla is used to calculate a route and Vroom to optimize it.
-For further configuration information refer to [wiki/Vroom](https://github.com/green-ecolution/green-ecolution-backend/wiki/Vroom)
+Valhalla is used to calculate a route and Vroom to optimize it. For further configuration information refer to [wiki/Vroom](https://github.com/green-ecolution/green-ecolution-backend/wiki/Vroom)
+
+```yaml
+#! config/config.<env>.yaml
+routing:
+    start_point:
+        - 9.434764259345679
+        - 54.768731253913806
+    end_point:
+        - 9.434764259345679
+        - 54.768731253913806
+    watering_point:
+        - 9.434764259345679
+        - 54.768731253913806
+    valhalla:
+        host: http://localhost:8002
+        optimization:
+            vroom:
+                host: http://localhost:2525
+
+```
+start_point, end_point and watering_point are needed to optimize the route with Vroom. Here, valhalla is used. Each routing provider in the Green Ecolution system receives an optimization parameter, which refers to the Vroom instance.
 
 For more details, visit the [official repository](https://github.com/valhalla/valhalla)
