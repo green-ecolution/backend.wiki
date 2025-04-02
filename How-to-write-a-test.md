@@ -27,10 +27,7 @@ This section provides general rules and best practices for writing tests in this
 
 - Use **mocks** to isolate logic in Service and Server layer tests.
 - All mocks are placed in `/internal/storage/_mock/` or `/internal/service/_mock/`
-- Mocks are generated using `mockery`:
-  ```bash
-  mockery --name=YourInterfaceName --output=internal/storage/_mock --outpkg=_mock
-  ```
+- Mocks are generated using `make generate`
 - Run mock generation **whenever a storage interface is created or updated**.
 
 ### When to Use What
