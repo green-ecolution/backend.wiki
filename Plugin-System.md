@@ -54,44 +54,62 @@ https://csv.example.com
 ```
 
 ## Creating a Plugin
+Green Ecolution offers a flexible plugin system that allows developers to extend the platform's functionality while maintaining modularity and separation of concerns. This system enables seamless integration of custom logic, tailored data processing, and additional features specific to each municipality's requirements.
 
-> **TODO:** Weiter ausführen
+A plugin in Green Ecolution consists of two main components:
+
+1. **Backend Implementation** – Provides server-side functionality, including authentication, registration and communication with the core system. This can be done in any programming language. We will walk through the implementation using the Go programming language. The backend also provides published helper packages in Go for the basic logic of the plugin functionality, such as registering, deregistering and sending heartbeats.
+2. **Frontend Integration (React)** – Allows the integration of user interfaces and workflows via module federation. This has to be a React Component. 
+
+By following the guidelines below, developers can efficiently create and integrate plugins into the Green Ecolution ecosystem.
 
 ### Server Implementation
 
 #### Go Package
 
-Green Ecolution provides a Go package that simplifies plugin integration by implementing essential functionality, including:
+To streamline the development of backend plugins, Green Ecolution provides a dedicated Go package that simplifies the integration process. This package includes essential functionalities such as:
 
-- **Registration**: Automatic plugin registration with the backend.
-- **Heartbeat Mechanism**: Regular heartbeat signals to maintain active status.
-- **Authentication & Token Refresh**: Plugins can register with the backend and refresh tokens automatically.
+- **Automatic Registration** – Plugins register themselves with the backend upon startup.
+- **Heartbeat Mechanism** – Ensures that the plugin remains active and available by sending regular heartbeat signals.
+- **Authentication & Token Refresh** – Handles secure authentication and automatic token renewal.
 
-Installation:
+##### Installation
+To install the official Green Ecolution plugin package, run the following command:
 ```bash
 go get github.com/green-ecolution/green-ecolution-backend/pkg/plugin
 ```
 
-For full documentation, including code examples and API descriptions, visit: 
+##### Usage and Documentation
+Comprehensive documentation, including API references and example implementations, is available at:
 [GoDoc: Green Ecolution Plugin Package](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend/pkg/plugin)
 
 > [!NOTE]\
-> Additional to the plugin Go package, Green Ecolution provides a package with the client implentation, see: [GoDoc: Green Ecolution Client Package](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend/pkg/client)
+> In addition to the plugin package, Green Ecolution provides a client package for interacting with the system. See: [GoDoc: Green Ecolution Client Package](https://pkg.go.dev/github.com/green-ecolution/green-ecolution-backend/pkg/client)
 >
 
 ## Frontend Plugin (React)
+Frontend plugins in Green Ecolution are built using React and integrated via Module Federation, allowing independent deployment and seamless interaction with the core application. Module Federation is a Webpack and Vite feature that allows separate applications (or plugins) to dynamically load and share modules at runtime. In the case of Green Ecolution, this mechanism enables frontend plugins to be loaded dynamically without requiring changes to the core application.
 
-> Anmerkung: Sollte das nicht eher ins Frontend-Wiki und hier ein Verweis?
+How it Works in Green Ecolution:
+- The main application (Green Ecolution frontend) acts as a host that dynamically loads external plugins.
+- Each plugin is a separate microfrontend (a remote) that exposes its components via Module Federation.
+- The host application fetches and integrates plugins on demand, ensuring modularity and flexibility.
 
-Dependencies:
+### Prerequisites
+To develop a frontend plugin, ensure that the following dependencies are installed:
+
+**Dependencies:**
 - `"@green-ecolution/plugin-interface": "^0.0.1"`
 
-Dev Dependencies:
+**Dev Dependencies:**
 - `"@module-federation/vite": "^1.1.9"`
 
-The React version must match the main frontend version (currently `"react": "^18.3.1"` and `"react-dom": "^18.3.1"`).
+Additionally, the React version of the plugin must match the main frontend version. The current required versions are:
+- `"react": "^18.3.1"`
+- `"react-dom": "^18.3.1"`
 
 ### Example Vite Configuration
+To integrate a plugin using Vite and Module Federation, use the following configuration:
 
 ```js
 import { defineConfig } from 'vite'
@@ -117,3 +135,7 @@ export default defineConfig({
   },
 });
 ```
+
+### Deployment
+
+Once the plugin is built, it can be deployed and dynamically loaded by the Green Ecolution frontend. The system will automatically detect and integrate registered plugins, ensuring a smooth and modular extension mechanism.
