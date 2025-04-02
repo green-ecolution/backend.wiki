@@ -25,7 +25,3 @@ The following graphic explains this in detail:
 
 ### Cloud-Native Application: Scalable and resilient Software
 A cloud-native application is designed from the ground up to leverage the full potential of cloud computing. Unlike traditional monolithic apps, cloud-native apps are built using microservices, containers, orchestration, and DevOps automation, enabling faster development, scalability, and resilience.
-
-By using Containerizing of services with Docker and deploying on Kubernetes for auto-scaling this project can use CI/CD.
-
-> **Anmerkung**: Letzter Satz ergibt nicht wirklich sinn, entweder umschreiben oder weg damit
