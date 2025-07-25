@@ -4,6 +4,8 @@ A demo instance is available at <https://demo.green-ecolution.de>. This demo ins
 
 ## Run an instance locally
 
+NEED REFACTOR
+
 If you want to experiment with the system by running it locally, you can use Docker Compose. The necessary Docker Compose file can be found here: <https://github.com/green-ecolution/green-ecolution-backend/blob/develop/.docker/docker-compose.yaml>
 
 By default, some features are disabled in the provided Docker Compose setup. To unlock additional functionality, you need to start external services. The following features are disabled by default but can be enabled by running the required external services:
